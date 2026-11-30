@@ -9,6 +9,58 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap">
 <style>
+  /* ปรับสัดส่วนฟอนต์ Coterie และเลย์เอาต์เฉพาะหน้าจอมือถือ */
+@media (max-width: 700px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .tag {
+    top: 68px;
+    font-size: clamp(0.95rem, 4vw, 1.2rem);
+    line-height: 1.15;
+  }
+
+  .mega {
+    bottom: 21vh;
+    font-size: clamp(2.1rem, 11.5vw, 3.8rem);
+    line-height: 0.94;
+  }
+
+  .mega .ln:nth-child(2) {
+    padding-left: 0.35em;
+  }
+
+  .mega .ln:nth-child(3) {
+    padding-left: 0.7em;
+  }
+
+  .h {
+    font-size: clamp(1.85rem, 8.5vw, 2.8rem);
+    line-height: 1.02;
+  }
+
+  .h span:nth-child(2) {
+    padding-left: 3vw;
+  }
+
+  .h span:nth-child(3) {
+    padding-left: 6vw;
+  }
+
+  .word {
+    font-size: clamp(3rem, 16vw, 5.5rem);
+    line-height: 0.9;
+  }
+
+  .open .btn {
+    left: var(--g);
+    right: auto;
+    bottom: 86px;
+    min-height: 46px;
+    padding: 8px 18px;
+  }
+}
 @font-face{
   font-family:'Coterie';
   font-weight:400;
