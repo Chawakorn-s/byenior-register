@@ -3,184 +3,392 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Register · Beyond the Horizon</title>
+<title>PPE Meet Gala: PPE11 &amp; PPEI03, Class of 2026</title>
+<meta name="description" content="PPE Meet Gala for PPE11 & PPEI03, Class of 2026. 22 December 2026, from 17:00 at SO/ Bangkok. Beyond the Night, Beyond the Horizon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap">
 <style>
+/* Coterie: put the font file next to index.html as Coterie.woff2 / .otf / .ttf. Until then Pinyon Script stands in. */
+@font-face{font-family:'Coterie';font-display:swap;
+  src:local('Coterie'),url('Coterie.woff2') format('woff2'),url('Coterie.otf') format('opentype'),url('Coterie.ttf') format('truetype')}
 :root{
-  --red:#c60013; --black:#000; --ink:#fff; --soft:rgba(255,255,255,.68); --faint:rgba(255,255,255,.16); --err:#ff9aa2;
-  --serif:'DM Serif Display','Prompt',serif; --sans:'Inter','Prompt',system-ui,sans-serif;
+  --bg:#141213; --ink:#f1eade; --soft:#a99d91; --faint:rgba(241,234,222,.18);
+  --cream:#f1eade; --wine:#581011; --red:#c22026; --err:#ffb9b4;
+  --script:'Coterie','Pinyon Script',cursive; --sans:'Poppins','Prompt',system-ui,sans-serif;
+  --g:clamp(16px,4vw,56px); --pad:clamp(80px,16vh,160px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--black);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.dark{background:#141213;color:var(--cream)}
+.cream,.white,#visit{--bg:#f1eade;--ink:#141213;--soft:#675a50;--faint:rgba(20,18,19,.2);--tile:rgba(20,18,19,.06);--tile2:rgba(20,18,19,.12);--ph:rgba(20,18,19,.35);--err:#b3261e;
+  color:var(--ink);color-scheme:light}
+.cream,#visit{background:#f1eade}.white{background:#fff;--bg:#fff}
+section{position:relative}
+.wrap{padding:var(--pad) var(--g);position:relative;z-index:1}
+.h{font-weight:300;font-size:clamp(2.6rem,7vw,6.5rem);line-height:.92;letter-spacing:-.03em;margin:0}
+.h span{display:block}.h span:nth-child(2){padding-left:7vw}.h span:nth-child(3){padding-left:14vw}
+.eyebrow{font-size:.8rem;color:var(--soft);margin:0 0 22px;font-weight:400}
+.lead{max-width:34rem;color:var(--soft);font-size:1.05rem;margin:28px 0 0}
 
-/* ---------- Hero: sky goes black -> red, sun rises on the horizon ---------- */
-.hero{position:relative;min-height:640px;overflow:hidden;
-  background:linear-gradient(180deg,#000 0%,#2a0005 40%,#8f000e 75%,var(--red) 100%)}
-.sun{position:absolute;left:62%;bottom:-210px;width:min(520px,80vw);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);
-  background:radial-gradient(circle at 50% 40%,#fff1ea 0%,#ff7a68 38%,#e51a2b 68%,var(--red) 100%);
-  box-shadow:0 0 90px 30px rgba(255,70,80,.45)}
-.hero-inner{position:relative;max-width:980px;margin:0 auto;padding:70px 6% 150px}
-.top{display:flex;justify-content:flex-end;margin-bottom:64px;font-size:.85rem}
-.top a{color:var(--ink);text-decoration:none;opacity:.85}.top a:hover{opacity:1;text-decoration:underline}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,11vw,6.6rem);line-height:.98;margin:0 0 18px;max-width:8em}
-.hero .sub-title{font-size:1.05rem;font-weight:500;margin:0 0 4px}
-.hero .tagline{font-family:var(--serif);font-style:italic;font-size:1.2rem;margin:0 0 8px;color:#ffd5d9}
-.hero .info{margin:0 0 30px;font-size:.92rem;color:var(--soft)}
-
-/* ---------- Buttons ---------- */
-.btn{font:inherit;font-size:.95rem;font-weight:500;border-radius:99px;padding:12px 28px;cursor:pointer;border:0;
-  background:var(--red);color:#fff;text-decoration:none;display:inline-block;transition:background .2s,transform .1s}
-.btn:hover{background:#e0001a}.btn:active{transform:translateY(1px)}
-.btn.light{background:#fff;color:#000}.btn.light:hover{background:#ffe9ea}
-.btn.ghost{background:transparent;color:var(--soft);padding-left:0;padding-right:8px;text-decoration:underline;text-underline-offset:4px}
-.btn.ghost:hover{color:#fff;background:transparent}
+/* ---------- buttons ---------- */
+.btn{font:inherit;font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;min-height:54px;padding:10px 22px;border:0;border-radius:4px;
+  background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--red);color:#fff}
+.dark .btn,.open .btn{background:#fff;color:#141213}.dark .btn:hover,.open .btn:hover{background:var(--cream)}
+.btn.ghost{background:transparent;color:var(--soft);text-transform:none;letter-spacing:0;font-size:.92rem;padding:10px 8px 10px 0;text-decoration:underline;text-underline-offset:4px}
+.btn.ghost:hover{background:transparent;color:var(--ink)}
 .btn:disabled{opacity:.55;cursor:wait}
-.btn:focus-visible,.choice:focus-visible,.chip:has(input:focus-visible),a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn:focus-visible,.choice:focus-visible,.chip:has(input:focus-visible),a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
-/* ---------- Form ---------- */
-.section{max-width:640px;margin:0 auto;padding:80px 6% 100px}
-.section h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin:0 0 8px}
-.lead{margin:0 0 36px;color:var(--soft)}
+/* ---------- header ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);pointer-events:none}
+.bar>*{pointer-events:auto}
+.brand{font-family:var(--script);font-size:1.7rem;text-decoration:none;color:#f1eade;line-height:1;mix-blend-mode:difference}
+.pills{display:flex;gap:6px}
+.pill-nav{font-size:.8rem;font-weight:500;padding:6px 16px;border-radius:4px;background:rgba(20,18,19,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f1eade;text-decoration:none;transition:background .2s,color .2s}
+.pill-nav:hover{background:#f1eade;color:#141213}
+@media(max-width:860px){.pills a:not(.go){display:none}}
 
-.steps{display:flex;gap:8px;margin:0 0 40px;padding:0;list-style:none;font-size:.8rem;color:var(--soft)}
-.steps li{flex:1;border-top:3px solid var(--faint);padding-top:8px}
-.steps li.on{border-color:#fff;color:#fff}
-.steps li.done{border-color:var(--red);color:#fff}
+/* ---------- opening: held first screen, the next section slides over it ---------- */
+.open{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;color:#f1eade;
+  background:linear-gradient(170deg,#581011 0%,#7a1519 55%,#a01c20 100%)}
+.stage{position:absolute;inset:0}
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,#7a1a1e,#2a0709)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch{position:absolute;right:clamp(16px,12vw,200px);top:15vh;width:clamp(200px,27vw,420px);aspect-ratio:3/4}
+.arch .ph{width:100%;height:100%;border-radius:999px 999px 0 0}
+.pcard{position:absolute;width:clamp(110px,15vw,230px);aspect-ratio:4/5}
+.pcard .card-i{height:100%}
+.pcard .ph{width:100%;height:100%;border-radius:8px;box-shadow:0 24px 60px -24px rgba(20,18,19,.7)}
+.c1{left:clamp(16px,34vw,520px);top:11vh;transform:rotate(-6deg)}
+.c2{right:clamp(10px,4vw,70px);bottom:20vh;transform:rotate(5deg)}
+.mega{position:absolute;left:var(--g);bottom:15vh;margin:0;font-family:var(--script);font-weight:400;font-size:clamp(5rem,19vw,17rem);line-height:.86;letter-spacing:-.01em;z-index:2}
+.mega .ln{display:block}.mega .ln:nth-child(2){padding-left:.45em}.mega .ln:nth-child(3){padding-left:.9em}
+.tag{position:absolute;left:var(--g);top:clamp(80px,16vh,150px);margin:0;z-index:2;font-family:var(--script);font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.1}
+.tag span{display:block}.tag span:nth-child(2){padding-left:1.4em}
+.meta{position:absolute;left:var(--g);right:var(--g);bottom:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:.85rem;font-weight:400}
+.meta p{margin:0}
+.open .btn{position:absolute;right:var(--g);bottom:86px;z-index:3}
+@media(max-width:700px){.arch{right:8vw;top:20vh;width:52vw}.c1{left:6vw;top:42vh}.mega{bottom:20vh}.open .btn{right:auto;left:var(--g);bottom:84px}.meta{flex-direction:column;align-items:flex-start;gap:2px}}
 
+/* ---------- sections that slide over the opening ---------- */
+.over{position:relative;z-index:2}
+
+/* at a glance */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--faint);border-left:1px solid var(--faint);margin-top:clamp(40px,8vh,90px)}
+.tile{padding:26px 22px 30px;border-right:1px solid var(--faint);border-bottom:1px solid var(--faint);min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.tile .n{font-size:.8rem;color:var(--soft)}
+.tile b{display:block;font-weight:300;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.05;letter-spacing:-.02em}
+.tile small{display:block;margin-top:8px;font-size:.85rem;color:var(--soft)}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{width:30px;height:30px;border:1px solid rgba(241,234,222,.4)}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile{min-height:150px}}
+
+/* arches */
+.arches{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,28px);margin-top:clamp(40px,8vh,90px)}
+.arches figure{margin:0;aspect-ratio:3/4}
+.arches .ph,.gcard .ph{width:100%;height:100%;border-radius:999px 999px 0 0}
+.venue{display:grid;grid-template-columns:5fr 7fr;gap:var(--g);align-items:end;margin-top:clamp(70px,14vh,150px)}
+@media(max-width:760px){.venue{grid-template-columns:1fr}}
+
+/* tickets */
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(40px,8vh,90px)}
+.tk{background:var(--cream);border-radius:8px;padding:18px 18px 20px;display:flex;flex-direction:column;min-height:330px;color:#141213}
+.tk:not(.live){opacity:.5}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:26px}
+.pill{border:1px solid currentColor;border-radius:999px;padding:3px 11px;font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.now{font-size:.72rem;font-weight:500;color:var(--red)}
+.tk h3{font-weight:300;font-size:1.7rem;letter-spacing:-.02em;line-height:1.05;margin:30px 0 18px}
+.tk dl{margin:0}.tk dl div{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;padding:6px 0;border-bottom:1px solid rgba(20,18,19,.18)}
+.tk dt{color:#675a50}.tk dd{margin:0;text-align:right}
+.tk-price{margin:auto 0 0;padding-top:22px;font-size:1.9rem;font-weight:300;letter-spacing:-.02em}
+@media(max-width:860px){.deck{grid-template-columns:1fr 1fr}}
+
+/* dress code */
+.strips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vw,18px);margin-top:clamp(40px,8vh,90px)}
+.strips i{display:block;aspect-ratio:1/3.2;border-radius:3px;border:1px solid rgba(20,18,19,.25)}
+.dresslines{display:grid;grid-template-columns:7fr 5fr;gap:var(--g);align-items:end}
+@media(max-width:760px){.dresslines{grid-template-columns:1fr}.strips i{aspect-ratio:1/2.4}}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.thread path{fill:none;stroke:var(--red);stroke-width:1.2;vector-effect:non-scaling-stroke}
+
+/* guests */
+.word{font-weight:300;font-size:clamp(5rem,22vw,22rem);line-height:.8;letter-spacing:-.05em;margin:0 0 clamp(30px,6vh,70px);white-space:nowrap;overflow:visible}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,34px)}
+.gcard .ph{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:0 0 12%}
+.gcard .num{position:absolute;inset:auto 0 24% 0;text-align:center;font-size:clamp(3rem,8vw,7rem);font-weight:300;letter-spacing:-.04em;line-height:1;opacity:.9}
+.gcard h3{font-weight:400;font-size:1.3rem;margin:18px 0 4px;letter-spacing:-.01em}
+.gcard p{margin:0;color:var(--soft);font-size:.92rem}.gcard p.who{color:#f1eade;font-size:.8rem;margin-bottom:8px}
+@media(max-width:760px){.gcards{grid-template-columns:1fr}.gcard .ph{aspect-ratio:4/3;border-radius:999px 999px 0 0}}
+
+/* faq */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+details{border-top:1px solid var(--faint)}details:last-child{border-bottom:1px solid var(--faint)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-size:1.25rem;font-weight:300;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:var(--soft);max-width:36rem}
+
+/* register */
+#visit .inner{max-width:680px;position:relative;z-index:1}
+#visit .title{margin-bottom:10px}
+.steps{counter-reset:s;display:flex;gap:26px;margin:0 0 44px;flex-wrap:wrap;padding:0;list-style:none;font-size:.85rem}
+.steps li{counter-increment:s;color:var(--soft);opacity:.6}
+.steps li::before{content:"0" counter(s);margin-right:7px;opacity:.8}
+.steps li.on{color:var(--ink);font-weight:500;opacity:1}
+.steps li.done{color:var(--soft);opacity:1}
 .card{padding:0}
-h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.2;margin:0 0 6px}
+h2{font-weight:500;font-size:1.5rem;line-height:1.25;margin:0 0 6px}
 .sub{margin:0 0 20px;color:var(--soft)}
-label{display:block;font-weight:400;font-size:.88rem;margin:24px 0 2px;color:var(--soft)}
-.req::after{content:" *";color:#ff6b78}
+label{display:block;font-weight:400;font-size:.86rem;margin:24px 0 2px;color:var(--soft)}
+.req::after{content:" *";color:var(--red)}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:transparent;border:0;
+  border-bottom:1.5px solid var(--faint);border-radius:0;padding:10px 0;transition:border-color .2s}
 input,select{height:46px;line-height:1.3}
-input,select,textarea{width:100%;font:inherit;font-size:1.05rem;font-weight:400;color:#fff;background:transparent;
-  border:0;border-bottom:1.5px solid var(--faint);border-radius:0;padding:10px 0;transition:border-color .2s}
-input::placeholder,textarea::placeholder{color:rgba(255,255,255,.35)}
-input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#fff}
-select option{background:#111;color:#fff}
+input::placeholder,textarea::placeholder{color:var(--ph)}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
+select option{background:#fff;color:#141213}
 textarea{min-height:76px;resize:vertical;margin-top:14px}
 input[type=file]{font-size:.9rem;padding:14px 0;height:auto}
-input[type=file]::file-selector-button{font:inherit;margin-right:14px;border:0;background:var(--faint);color:#fff;border-radius:99px;padding:7px 18px;cursor:pointer}
+input[type=file]::file-selector-button{font:inherit;margin-right:14px;border:0;border-radius:0;background:var(--faint);color:var(--ink);padding:7px 18px;cursor:pointer}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end}
-@media(max-width:520px){.row{grid-template-columns:1fr;gap:0}.hero-inner{padding-top:40px}.top{margin-bottom:40px}}
-
-.choice{display:block;width:calc(100% + 32px);margin:0 -16px;text-align:left;font:inherit;color:#fff;background:transparent;
-  border:0;border-bottom:1px solid var(--faint);padding:20px 16px;cursor:pointer;transition:background .2s}
-.choice:hover{background:rgba(255,255,255,.06)}
-.choice b{display:block;font-weight:500;font-size:1.05rem}
-.choice span{color:var(--soft);font-size:.9rem}
-.choice.sel{background:var(--red)}
-.choice.sel span{color:#ffe0e3}
-
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{margin:0;border-radius:99px;padding:6px 16px;cursor:pointer;font-size:.9rem;color:#fff;background:var(--faint);user-select:none;transition:background .2s}
-.chip input{display:none}
-.chip:hover{background:rgba(255,255,255,.26)}
-.chip:has(input:checked){background:#fff;color:#000}
-
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
+.hint{font-size:.82rem;color:var(--soft);margin:8px 0 0}
+.err{color:var(--err);font-size:.86rem;margin-top:8px;min-height:1em}
+.banner{background:rgba(194,32,38,.1);color:var(--err);padding:12px 14px;margin-top:18px;display:none;font-size:.92rem}
 .actions{display:flex;align-items:center;gap:16px;margin-top:36px}
 .actions .btn:not(.ghost){flex:1}
-.err{color:var(--err);font-size:.86rem;margin-top:8px;min-height:1em}
-.hint{font-size:.82rem;color:var(--soft);margin:8px 0 0}
-.banner{background:rgba(255,100,110,.14);color:var(--err);padding:12px 14px;margin-top:18px;display:none;font-size:.92rem}
 
-.amount{font-family:var(--serif);font-size:2.8rem;line-height:1.1;margin:10px 0 0}
+/* tickets */
+.choice{display:grid;grid-template-columns:1fr 200px;position:relative;width:100%;margin:0 0 14px;padding:0;border:0;
+  background:var(--tile);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.choice:hover{background:var(--tile2)}
+.choice.sel,.choice.sel:hover{background:var(--ink);color:var(--bg)}
+.choice b{grid-column:1;padding:22px 22px 0;align-self:end;font-weight:600;font-size:1.2rem}
+.choice span{grid-column:1;padding:2px 22px 22px;align-self:start;font-size:.9rem;opacity:.8}
+.choice .price{grid-column:2;grid-row:1/3;margin:0;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  border-left:1px dashed currentColor;font-style:normal}
+.choice .price strong{font-size:1.35rem;font-weight:600;line-height:1.15}
+.choice .price small{font-size:.78rem;opacity:.85}
+.choice .price s{font-size:.8rem;opacity:.65}
+.early{align-self:flex-start;margin-top:6px;padding:2px 9px;background:var(--red);color:#fff;font-size:.72rem;font-weight:500}
+.choice::before,.choice::after{content:"";position:absolute;right:191px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.choice::before{top:-9px}.choice::after{bottom:-9px}
+@media(max-width:560px){
+  .choice{grid-template-columns:1fr}
+  .choice .price{grid-column:1;grid-row:auto;border-left:0;border-top:1px dashed currentColor}
+  .choice::before,.choice::after{display:none}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{margin:0;padding:7px 14px;cursor:pointer;font-size:.88rem;color:var(--ink);background:var(--faint);user-select:none;transition:background .2s}
+.chip input{display:none}
+.chip:hover{background:var(--tile2)}
+.chip:has(input:checked){background:var(--ink);color:var(--bg)}
+.person{margin-top:14px;padding-top:6px}
+.person+.person{border-top:1px solid var(--faint);margin-top:34px;padding-top:26px}
+.person h3{font-weight:500;font-size:1.2rem;margin:0}
+
+.sum{margin:12px 0 0;color:var(--soft);font-size:.92rem}.sum b{color:var(--ink);font-weight:500}
+.amount{font-weight:600;font-size:2.4rem;line-height:1.1;margin:10px 0 0}
 .qr{display:grid;place-items:center;width:230px;max-width:100%;aspect-ratio:1;margin:18px 0 10px;background:var(--faint);color:var(--soft);text-align:center;padding:12px;font-size:.9rem}
 .qr img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
 .acct{color:var(--soft);font-size:.9rem}
 .preview{margin-top:12px;max-height:220px;display:none}
 .center{text-align:left}
-.done-mark{width:60px;height:60px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:1.6rem;margin:0 0 18px}
-.ref{display:inline-block;margin-top:8px;padding:6px 16px;background:var(--red);font-family:var(--serif);font-size:1.3rem;letter-spacing:.06em}
-footer{padding:30px 6%;color:var(--soft);font-size:.85rem;text-align:center;font-family:var(--serif);font-style:italic}
-[hidden]{display:none!important}
+.ref{display:inline-block;margin-top:8px;padding:6px 16px;background:var(--ink);color:var(--bg);font-weight:600;letter-spacing:.06em}
+#s4 h2{font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.15;margin-bottom:12px}
+
+/* footer */
+footer{background:#141213;color:#f1eade;padding:var(--g)}
+.fcard{background:#fff;color:#141213;border-radius:22px;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:5fr 7fr;gap:var(--g);position:relative;z-index:1}
+.fgrid dl{margin:0}.fgrid dt{font-size:.8rem;color:#675a50;margin-top:18px}.fgrid dd{margin:2px 0 0}
+.fgrid dd a{text-underline-offset:4px}
+.flinks{display:flex;flex-direction:column;font-size:clamp(2rem,5vw,4.2rem);font-weight:300;letter-spacing:-.03em;line-height:1}
+.flinks a{text-decoration:none;padding:6px 0}.flinks a:nth-child(2){padding-left:3vw}.flinks a:nth-child(3){padding-left:6vw}.flinks a:nth-child(4){padding-left:9vw}.flinks a:nth-child(5){padding-left:12vw}
+.flinks a:hover{color:var(--red)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 6px 6px;font-size:.8rem;color:#a99d91}
+.fbase .sig{font-family:var(--script);font-size:1.5rem;color:#f1eade}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes up{from{opacity:0;translate:0 45%}to{opacity:1;translate:0 0}}
+  @keyframes arch-in{from{opacity:0;translate:0 14vh}to{opacity:1;translate:0 0}}
+  @keyframes card-in{from{opacity:0;translate:0 10vh}to{opacity:1;translate:0 0}}
+  @keyframes float{from{translate:0 -8px}to{translate:0 10px}}
+  @keyframes pan{from{scale:1.06;translate:0 2%}to{scale:1.18;translate:0 -3%}}
+  .ln i,.tag span{display:block;font-style:normal;animation:up 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0) * .14s + .1s)}
+  .arch-i{animation:arch-in 1.4s cubic-bezier(.2,.7,.2,1) .25s both}
+  .card-i{animation:card-in 1.3s cubic-bezier(.2,.7,.2,1) .5s both}
+  .pcard .ph{animation:float 6s ease-in-out infinite alternate}.c2 .ph{animation-duration:7.5s;animation-direction:alternate-reverse}
+  .arch .ph img{animation:pan 22s ease-in-out infinite alternate}
+}
+/* scroll scenes: only where CSS scroll-driven animation exists; otherwise everything sits in its final place */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes partL{to{translate:-16vw 0}}@keyframes partR{to{translate:16vw 0}}
+    @keyframes flyA{to{translate:-14vw -75vh;rotate:-26deg}}@keyframes flyB{to{translate:10vw -85vh;rotate:22deg}}
+    @keyframes shrink{to{scale:.82;translate:0 -9vh}}@keyframes fade{to{opacity:0}}
+    .hs{animation-timeline:scroll(root);animation-range:0 100vh;animation-fill-mode:both;animation-timing-function:linear}
+    .mega .ln:nth-child(1),.mega .ln:nth-child(3){animation-name:partL}.mega .ln:nth-child(2){animation-name:partR}
+    .mega .ln:nth-child(3){animation-name:partL}
+    .c1.hs{animation-name:flyA}.c2.hs{animation-name:flyB}.arch.hs{animation-name:shrink}.meta.hs,.tag.hs{animation-name:fade}
+
+    @keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+    .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+
+    @keyframes openA{from{clip-path:inset(0 36% 0 36% round 999px 999px 0 0)}to{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}}
+    .arches .ph,.gcard .ph{animation:openA linear both;animation-timeline:view();animation-range:entry 5% cover 42%}
+
+    @keyframes deal{from{translate:calc((1.5 - var(--i)) * (100% + 16px)) 0;rotate:calc((var(--i) - 1.5) * 4deg);scale:.94}to{translate:0 0;rotate:0deg;scale:1}}
+    .deal{animation:deal linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
+    @keyframes strip{from{translate:calc((1.5 - var(--i)) * 82%) 0}to{translate:0 0}}
+    .strips i{animation:strip linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes titleL{from{translate:22vw 0}to{translate:0 0}}
+    @keyframes slideIn{from{translate:45vw 0}to{translate:0 0}}
+    .word{animation:slideIn linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .parts span:first-child{animation:titleL linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    .thread path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw linear both;animation-timeline:view();animation-range:entry 0% exit 70%}
+  }
+}
+@media(max-width:700px){.deal{animation:none}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="sun" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="top"><a href="#form">Register</a></div>
-    <h1 id="eventName"></h1>
-    <p class="sub-title" id="eventSub"></p>
-    <p class="tagline" id="tagline"></p>
-    <p class="info" id="eventInfo"></p>
-    <a class="btn light" href="#form">Save my seat</a>
-  </div>
+
+<header class="bar">
+  <a class="brand" href="#opening">PPE Meet Gala</a>
+  <nav class="pills" aria-label="Sections">
+    <a class="pill-nav" href="#origins">Details</a><a class="pill-nav" href="#cabinet">Tickets</a>
+    <a class="pill-nav" href="#accord">Dress code</a><a class="pill-nav" href="#noses">Guests</a>
+    <a class="pill-nav go" href="#visit">Get tickets</a>
+  </nav>
 </header>
 
-  <main class="section" id="form">
-    <h2 class="title">Save your seat.</h2>
-    <p class="lead">It takes about two minutes. Keep your payment slip handy for the last step.</p>
+<main>
+<section class="open" id="opening">
+  <div class="stage">
+    <div class="arch hs"><div class="arch-i" style="height:100%"><div class="ph" data-photo="0"></div></div></div>
+    <figure class="pcard c1 hs" style="margin:0"><div class="card-i"><div class="ph" data-photo="1"></div></div></figure>
+    <figure class="pcard c2 hs" style="margin:0"><div class="card-i"><div class="ph" data-photo="2"></div></div></figure>
+    <p class="tag hs" id="tagline"><span style="--k:3">Beyond the Night,</span><span style="--k:4">Beyond the Horizon.</span></p>
+    <h1 class="mega" id="eventName"><span class="ln hs"><i style="--k:0">PPE</i></span><span class="ln hs"><i style="--k:1">Meet</i></span><span class="ln hs"><i style="--k:2">Gala</i></span></h1>
+    <a class="btn" href="#visit">Get tickets</a>
+    <div class="meta hs"><p>PPE11 &amp; PPEI03<br>Class of 2026</p><p>22 December 2026<br>SO/ Bangkok</p></div>
+  </div>
+</section>
 
-    <ol class="steps" id="steps" aria-label="Registration steps">
-      <li>Who</li><li>You</li><li>Pay</li><li>Done</li>
-    </ol>
+<section class="over dark" id="origins">
+  <div class="wrap">
+    <p class="eyebrow">The night at a glance</p>
+    <h2 class="h rise"><span>Everything</span><span>you need</span><span>to know /</span></h2>
+    <div class="tiles">
+      <div class="tile"><span class="n">01</span><div><b>22 December 2026</b><small>From 17:00 onwards</small></div></div>
+      <div class="tile"><span class="n">02</span><div><b>SO/ Bangkok</b><small>5-star hotel</small></div></div>
+      <div class="tile"><span class="n">03</span><div><b>Unconventionally Yours</b><small>Dress code</small></div></div>
+      <div class="tile"><span class="n">04</span><div><b>MRT Lumphini</b><small>About 3 min on foot</small></div></div>
+      <div class="tile"><span class="n">05</span><div><b>BTS Sala Daeng</b><small>About 15 min on foot</small></div></div>
+      <div class="tile"><span class="n">06</span><div><b>Colour code</b><div class="dots" role="img" aria-label="Burgundy, red, white and black"><i style="background:#581011"></i><i style="background:#c22026"></i><i style="background:#fff"></i><i style="background:#000"></i></div></div></div>
+    </div>
+    <div class="venue">
+      <div>
+        <p class="eyebrow">See you in Bangkok</p>
+        <p class="lead" style="margin-top:0">SO/ Bangkok, a 5-star hotel facing Lumphini Park. Join PPE11 and PPEI03 on 22 December 2026, from 17:00 onwards.</p>
+        <p style="margin:22px 0 0"><a href="https://so-hotels.com/th/bangkok/" target="_blank" rel="noopener" style="text-underline-offset:4px">SO/ Bangkok on the hotel website</a></p>
+      </div>
+      <div class="arches">
+        <figure><div class="ph" data-photo="3"></div></figure>
+        <figure><div class="ph" data-photo="4"></div></figure>
+        <figure><div class="ph" data-photo="5"></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Step 1 -->
+<section class="over white" id="cabinet">
+  <div class="wrap">
+    <p class="eyebrow">Tickets</p>
+    <h2 class="h parts"><span>The</span><span>Tickets</span></h2>
+    <p class="lead">A single ticket or a group of five. Early bird prices run until <span id="ebLabel"></span>.</p>
+    <div class="deck" id="deck"></div>
+    <p style="margin:28px 0 0"><a class="btn" href="#visit">Get tickets</a></p>
+  </div>
+</section>
+
+<section class="over cream" id="accord">
+  <svg class="thread" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-20 540 C180 380 280 660 500 470 S800 180 1020 300"/></svg>
+  <div class="wrap">
+    <p class="eyebrow">Dress code</p>
+    <div class="dresslines">
+      <h2 class="h rise"><span>Dress to</span><span>the fullest,</span><span>exactly the way</span><span style="padding-left:21vw">you want /</span></h2>
+      <p class="lead" style="margin:0"><b style="font-weight:500;color:#141213">Unconventionally Yours.</b> Dress to the fullest, exactly the way you want. The colour code is burgundy, red, white and black.</p>
+    </div>
+    <div class="strips" role="img" aria-label="Colour code: burgundy, red, white and black">
+      <i style="--i:0;background:#581011"></i><i style="--i:1;background:#c22026"></i><i style="--i:2;background:#ffffff"></i><i style="--i:3;background:#000000"></i>
+    </div>
+  </div>
+</section>
+
+<section class="over dark" id="noses">
+  <div class="wrap">
+    <p class="word" aria-hidden="true">Guests</p>
+    <h2 class="h rise" style="font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.05;margin-bottom:clamp(30px,6vh,60px)"><span>Three ways to register,</span><span style="padding-left:3vw">one night.</span></h2>
+    <div class="gcards">
+      <article class="gcard"><div class="ph"><span class="num">01</span></div><h3>Thai programme</h3><p class="who">PPE student, CIS TU</p><p>Write your name in Thai only. You will need your 10-digit student ID and your year.</p></article>
+      <article class="gcard"><div class="ph"><span class="num">02</span></div><h3>International programme</h3><p class="who">PPE student, CIS TU</p><p>Thai students write their names in Thai; international students write theirs in English.</p></article>
+      <article class="gcard"><div class="ph"><span class="num">03</span></div><h3>General guest</h3><p class="who">Guest of the gala</p><p>Write your name in Thai or English. A phone number is needed.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="over cream" id="faq">
+  <div class="wrap split">
+    <div><p class="eyebrow">Questions</p><h2 class="h rise" style="font-size:clamp(2.2rem,5vw,4.6rem)"><span>Good to know</span><span>before you</span><span>book /</span></h2></div>
+    <div>
+      <details><summary>When and where is it?</summary><p>22 December 2026, from 17:00 onwards, at SO/ Bangkok, a 5-star hotel.</p></details>
+      <details><summary>How do I get there?</summary><p>About 3 minutes on foot from MRT Lumphini, or about 15 minutes on foot from BTS Sala Daeng.</p></details>
+      <details><summary>What should I wear?</summary><p>The dress code is Unconventionally Yours: dress to the fullest, exactly the way you want. The colour code is burgundy, red, white and black.</p></details>
+      <details><summary>How much is a ticket?</summary><p id="faqPrice"></p></details>
+      <details><summary>How do I pay?</summary><p>Pay in the last step of the form, then upload your payment slip. The payment QR code and account details appear on that step.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="over" id="visit">
+  <svg class="thread" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1020 60 C760 200 900 420 560 480 S160 640 -20 760"/></svg>
+  <div class="wrap"><div class="inner" id="form">
+    <p class="eyebrow">Register</p>
+    <h2 class="h title" style="font-size:clamp(2.4rem,6vw,5rem)">Get your tickets</h2>
+    <p class="lead" style="margin:10px 0 40px">Come on your own or bring four friends. Keep your payment slip handy for the last step.</p>
+
+    <ol class="steps" id="steps" aria-label="Registration steps"><li>Ticket</li><li>Details</li><li>Pay</li><li>Done</li></ol>
+
     <section class="card" id="s1">
-      <h2>Who's joining us?</h2>
-      <p class="sub">Pick one, and tell us where to send your confirmation.</p>
+      <h2>Choose your ticket</h2>
+      <p class="sub" id="priceNote"></p>
       <label for="email" class="req">Your email</label>
       <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
       <div class="err" id="e-email"></div>
-
-      <button class="choice" type="button" data-type="student">
-        <b>PPE student (Thai / International) · CIS TU</b><span>I'm in the PPE programme</span>
-      </button>
-      <button class="choice" type="button" data-type="guest">
-        <b>General guest</b><span>I'm joining as a friend, family or guest</span>
-      </button>
+      <div style="margin-top:14px">
+        <button class="choice" type="button" data-ticket="single"><b>Single ticket</b><span>1 person</span><em class="price" id="priceSingle"></em></button>
+        <button class="choice" type="button" data-ticket="group"><b>Group of 5</b><span>5 people, one payment</span><em class="price" id="priceGroup"></em></button>
+      </div>
       <div class="err" id="e-type"></div>
       <div class="actions"><button class="btn" id="next1" type="button">Next</button></div>
     </section>
 
-    <!-- Step 2 -->
     <section class="card" id="s2" hidden>
-      <h2 id="s2title"></h2>
-      <p class="sub">Just the basics. Fields marked * are required.</p>
-      <div id="studentOnly">
-        <label for="program" class="req">Programme</label>
-        <select id="program"><option value="">Select</option><option value="thai">Thai programme</option><option value="inter">International programme</option></select>
-        <div id="originWrap" hidden>
-          <label for="origin" class="req">I am a</label>
-          <select id="origin"><option value="">Select</option><option value="thai">Thai student</option><option value="foreign">International student</option></select>
-        </div>
-        <div class="row">
-          <div><label for="studentId" class="req">Student ID</label><input id="studentId" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="off"></div>
-          <div><label for="year" class="req">Year</label>
-            <select id="year"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>More than 4</option></select>
-          </div>
-        </div>
-      </div>
-      <p class="hint" id="nameHint" style="margin-top:26px"></p>
-      <div class="row">
-        <div><label for="firstName" class="req">First name</label><input id="firstName" autocomplete="given-name"></div>
-        <div><label for="lastName" class="req">Last name</label><input id="lastName" autocomplete="family-name"></div>
-      </div>
-      <label for="nickname" class="req">Nickname</label>
-      <input id="nickname">
-
-      <div id="guestOnly" hidden>
-        <label for="phone" class="req">Phone number</label>
-        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx">
-      </div>
-
-      <label>Food allergies / dietary requirements</label>
-      <div class="chips" id="dietChips">
-        <label class="chip"><input type="checkbox" value="Vegan">Vegan</label>
-        <label class="chip"><input type="checkbox" value="Vegetarian">Vegetarian</label>
-        <label class="chip"><input type="checkbox" value="Halal">Halal / Muslim</label>
-        <label class="chip"><input type="checkbox" value="Nut allergy">Nut allergy</label>
-        <label class="chip"><input type="checkbox" value="Seafood allergy">Seafood allergy</label>
-      </div>
-      <textarea id="dietNote" placeholder="Anything else we should know? e.g. dairy allergy, no beef" style="margin-top:12px"></textarea>
-
+      <h2>Tell us about you</h2>
+      <p class="sub" id="s2sub"></p>
+      <div id="people"></div>
       <div class="err" id="e-form"></div>
       <div class="actions">
         <button class="btn ghost" type="button" data-back="s1">Back</button>
@@ -188,22 +396,16 @@ footer{padding:30px 6%;color:var(--soft);font-size:.85rem;text-align:center;font
       </div>
     </section>
 
-    <!-- Step 3 -->
     <section class="card" id="s3" hidden>
       <h2>Last step: payment</h2>
-      <p class="sub" id="payFor"></p>
+      <p class="sum" id="sum"></p>
       <div class="amount" id="amount"></div>
       <div class="qr" id="qr"></div>
       <div class="acct" id="acct"></div>
-
       <label for="slip" class="req">Upload payment slip</label>
       <input id="slip" type="file" accept="image/*">
       <img id="preview" class="preview" alt="Payment slip preview">
       <div class="err" id="e-slip"></div>
-
-      <label for="message">A message to your friends</label>
-      <p class="hint" style="margin:2px 0 0">Optional. Say something to the people you're graduating with.</p>
-      <textarea id="message" maxlength="500" placeholder="Dear friends, ..."></textarea>
       <div class="banner" id="banner"></div>
       <div class="actions">
         <button class="btn ghost" type="button" data-back="s2">Back</button>
@@ -211,161 +413,277 @@ footer{padding:30px 6%;color:var(--soft);font-size:.85rem;text-align:center;font
       </div>
     </section>
 
-    <!-- Step 4 -->
     <section class="card center" id="s4" hidden>
-      <div class="done-mark" aria-hidden="true">✓</div>
-      <h2>You're in. See you at the horizon.</h2>
+      <h2>You're in. See you at the Gala.</h2>
       <p class="sub">We've sent a summary to <b id="doneEmail"></b>. Can't see it? Check your spam folder.</p>
       <div>Registration ID<br><span class="ref" id="refId"></span></div>
+      <p class="sub" id="doneTotal" style="margin-top:14px"></p>
     </section>
-  </main>
+  </div></div>
+</section>
+</main>
 
-<footer>One Journey Ends, Another Begins.</footer>
+<footer>
+  <div class="fcard">
+    <div class="fgrid">
+      <dl>
+        <dt>When</dt><dd>22 December 2026<br>From 17:00 onwards</dd>
+        <dt>Where</dt><dd><a href="https://so-hotels.com/th/bangkok/" target="_blank" rel="noopener">SO/ Bangkok</a>, 5-star hotel</dd>
+        <dt>Getting there</dt><dd>About 3 minutes on foot from MRT Lumphini, or about 15 minutes on foot from BTS Sala Daeng.</dd>
+        <dt>Dress code</dt><dd>Unconventionally Yours. Burgundy, red, white and black.</dd>
+      </dl>
+      <nav class="flinks" aria-label="Footer"><a href="#origins">Details</a><a href="#cabinet">Tickets</a><a href="#accord">Dress code</a><a href="#noses">Guests</a><a href="#visit">Register</a></nav>
+    </div>
+  </div>
+  <div class="fbase"><span class="sig">Beyond the Night, Beyond the Horizon.</span><span>© 2026 PPE Meet Gala. Layout after the 8B Resin Cabinet template (MIT).</span></div>
+</footer>
 
 <script>
 /* ============ EDIT HERE ============ */
 const CONFIG = {
-  EVENT_NAME: 'BEYOND THE HORIZON',
-  EVENT_SUB: 'PPE TU Class of 2026',
-  TAGLINE: 'One Journey Ends, Another Begins.',
-  EVENT_INFO: 'Date ... · Time ... · Venue ...',
+  EVENT_NAME: 'PPE Meet Gala',
+  TAGLINE: 'Beyond the Night, Beyond the Horizon.',
+  // Hotel photos (SO/ Bangkok). Hot-linked from the hotel's own site; for a safer launch download them,
+  // put them in a /photos folder and change the src values, e.g. 'photos/exterior.jpg'.
+  PHOTOS: [
+    { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2026/04/so_bangkok_properties_bangkok_1200x1400_1-1.jpg', alt: 'Iris Terrace rooftop at SO/ Bangkok at sunset, overlooking Lumphini Park' },
+    { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2024/03/SO-Bangkok-Hotel-Exterior-1.jpg', alt: 'SO/ Bangkok hotel exterior' },
+    { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2026/04/so_bangkok_properties_bangkok_1800x640_5-1.png', alt: 'Wild Iris rooftop bar at night' },
+    { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2023/10/bangkok-exl-800x640-hotel-clubsignature-1.jpg', alt: 'Club Signature lounge' },
+    { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2026/04/so_bangkok_properties_bangkok_1800x640_1-1.png', alt: 'FLOOR/9 lounge with views of Lumphini Park' },
+    { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2023/11/bangkok-exl-800x640-infinitypool-1.jpg', alt: 'Infinity pool above the Bangkok skyline' }
+  ],
   SCRIPT_URL: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
-  PRICE: { student: 300, guest: 500 },              // ticket price (THB)
-  QR_IMAGE: '',                                     // e.g. 'qr.png' (add later)
-  ACCOUNT_TEXT: 'Bank ... / Account name ... / Account no. ...'  // edit later
+  EARLY_BIRD_UNTIL: '2026-12-10',            // last day of early bird (Bangkok time)
+  EARLY_BIRD_LABEL: '10 December 2026',
+  GROUP_SIZE: 5,
+  PRICES: { early: { single: 654, group: 3200 }, regular: { single: 678, group: 3250 } },  // THB
+  QR_IMAGE: '',                              // e.g. 'qr.png' (add later)
+  ACCOUNT_TEXT: 'Bank ... / Account name ... / Account no. ...'
 };
 /* ===================================== */
 
 const $ = id => document.getElementById(id);
-const state = { type: '', email: '', slip: null };
+const q = (el, sel) => el.querySelector(sel);
+const nf = n => Number(n).toLocaleString('en-US');
 const sections = ['s1','s2','s3','s4'];
+const state = { ticket: '', email: '', slip: null, rendered: '' };
 
-$('eventName').textContent = CONFIG.EVENT_NAME;
-$('eventInfo').textContent = CONFIG.EVENT_INFO;
-$('eventSub').textContent = CONFIG.EVENT_SUB;
-$('tagline').textContent = CONFIG.TAGLINE;
-document.title = 'Register · ' + CONFIG.EVENT_NAME;
+
+/* ---------- pricing (the server recalculates the real price) ---------- */
+const isEarly = () => new Date(Date.now() + 7*3600*1000).toISOString().slice(0,10) <= CONFIG.EARLY_BIRD_UNTIL;
+const count = t => t === 'group' ? CONFIG.GROUP_SIZE : 1;
+const priceOf = (t, early = isEarly()) => CONFIG.PRICES[early ? 'early' : 'regular'][t];
+
+function renderPrices(){
+  const e = isEarly();
+  const line = t => {
+    const n = count(t), cur = priceOf(t);
+    return '<strong>THB ' + nf(cur) + '</strong>' +
+      '<small>' + (n > 1 ? 'for ' + n + ', THB ' + nf(cur / n) + ' each' : 'per person') + '</small>' +
+      (e ? '<s>THB ' + nf(CONFIG.PRICES.regular[t]) + '</s><span class="early">Early bird</span>' : '');
+  };
+  $('priceSingle').innerHTML = line('single');
+  $('priceGroup').innerHTML = line('group');
+  $('priceNote').textContent = e ? 'Early bird prices until ' + CONFIG.EARLY_BIRD_LABEL + '.' : 'Regular prices.';
+}
+renderPrices();
+$('ebLabel').textContent = CONFIG.EARLY_BIRD_LABEL;
+
+/* ---------- hotel photos ---------- */
+(CONFIG.PHOTOS || []).forEach((p, i) => document.querySelectorAll('[data-photo="' + i + '"]').forEach(el => {
+  const im = new Image(); im.alt = p.alt || ''; im.loading = i < 2 ? 'eager' : 'lazy'; im.referrerPolicy = 'no-referrer';
+  im.onerror = () => im.remove(); im.src = p.src; el.appendChild(im);
+}));
+
+/* ---------- ticket cards (the four price points) ---------- */
+(function(){
+  const e = isEarly();
+  $('deck').innerHTML = [['early','single'],['early','group'],['regular','single'],['regular','group']].map(([tier, t], i) => {
+    const n = count(t), total = CONFIG.PRICES[tier][t], live = (tier === 'early') === e;
+    return '<article class="tk deal' + (live ? ' live' : '') + '" style="--i:' + i + '">' +
+      '<div class="tk-top"><span class="pill">' + (tier === 'early' ? 'Early bird' : 'Regular') + '</span>' + (live ? '<span class="now">On sale now</span>' : '') + '</div>' +
+      '<h3>' + (t === 'single' ? 'Single ticket' : 'Group of ' + n) + '</h3><dl>' +
+      '<div><dt>Who</dt><dd>' + (n === 1 ? '1 person' : n + ' people, one payment') + '</dd></div>' +
+      '<div><dt>Each</dt><dd>THB ' + nf(total / n) + '</dd></div>' +
+      '<div><dt>When</dt><dd>' + (tier === 'early' ? 'Until ' : 'After ') + CONFIG.EARLY_BIRD_LABEL + '</dd></div></dl>' +
+      '<p class="tk-price">THB ' + nf(total) + '</p></article>';
+  }).join('');
+  const P = CONFIG.PRICES, L = CONFIG.EARLY_BIRD_LABEL;
+  $('faqPrice').textContent = 'Early bird until ' + L + ': THB ' + nf(P.early.single) + ' for a single ticket, THB ' + nf(P.early.group) +
+    ' for a group of five (THB ' + nf(P.early.group / 5) + ' each). After that: THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) +
+    ' for five (THB ' + nf(P.regular.group / 5) + ' each).';
+})();
 
 function show(id){
   sections.forEach(s => $(s).hidden = s !== id);
   const idx = sections.indexOf(id);
   [...$('steps').children].forEach((li,i) => li.className = i < idx ? 'done' : i === idx ? 'on' : '');
-  if(document.readyState==='complete') $('form').scrollIntoView({behavior:'smooth',block:'start'});
+  if(document.readyState === 'complete') $('form').scrollIntoView({behavior:'smooth',block:'start'});
 }
 show('s1');
-
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => show(b.dataset.back));
-document.querySelectorAll('.choice').forEach(c => c.onclick = () => {
-  state.type = c.dataset.type;
-  document.querySelectorAll('.choice').forEach(x => x.classList.toggle('sel', x === c));
+
+/* ---------- step 1 ---------- */
+document.querySelectorAll('[data-ticket]').forEach(c => c.onclick = () => {
+  state.ticket = c.dataset.ticket;
+  document.querySelectorAll('[data-ticket]').forEach(x => x.classList.toggle('sel', x === c));
   $('e-type').textContent = '';
 });
-
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 $('next1').onclick = () => {
   const email = $('email').value.trim();
   $('e-email').textContent = emailOk(email) ? '' : 'Please enter a valid email address.';
-  $('e-type').textContent = state.type ? '' : 'Please select your attendee type.';
-  if(!emailOk(email) || !state.type) return;
+  $('e-type').textContent = state.ticket ? '' : 'Please choose a ticket.';
+  if(!emailOk(email) || !state.ticket) return;
   state.email = email;
-  const stu = state.type === 'student';
-  $('s2title').textContent = stu ? 'Tell us about you' : 'Tell us about you';
-  $('studentOnly').hidden = !stu;
-  $('guestOnly').hidden = stu;
-  updateHint();
+  if(state.rendered !== state.ticket){ renderPeople(); state.rendered = state.ticket; }
+  $('s2sub').textContent = state.ticket === 'group'
+    ? 'Fill in the details for all ' + CONFIG.GROUP_SIZE + ' people. Fields marked * are required.'
+    : 'Just the basics. Fields marked * are required.';
   show('s2');
 };
 
-function collect(){
-  const stu = state.type === 'student';
-  const diet = [...document.querySelectorAll('#dietChips input:checked')].map(i => i.value);
-  const note = $('dietNote').value.trim();
+/* ---------- step 2: one block per person ---------- */
+function personHTML(i, n){
+  const k = 'p' + i;
+  const chip = (v, t) => '<label class="chip"><input type="checkbox" value="' + v + '">' + t + '</label>';
+  return `<section class="person">
+    ${n > 1 ? '<h3>Person ' + (i + 1) + '</h3>' : ''}
+    <label for="${k}_type" class="req">I'm registering as</label>
+    <select id="${k}_type" class="f-type"><option value="">Select</option><option value="student">PPE student (Thai / International), CIS TU</option><option value="guest">General guest</option></select>
+
+    <div class="f-stu" hidden>
+      <label for="${k}_prog" class="req">Programme</label>
+      <select id="${k}_prog" class="f-prog"><option value="">Select</option><option value="thai">Thai programme</option><option value="inter">International programme</option></select>
+      <div class="f-originwrap" hidden>
+        <label for="${k}_origin" class="req">I am a</label>
+        <select id="${k}_origin" class="f-origin"><option value="">Select</option><option value="thai">Thai student</option><option value="foreign">International student</option></select>
+      </div>
+      <div class="row">
+        <div><label for="${k}_sid" class="req">Student ID</label><input id="${k}_sid" class="f-sid" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="off"></div>
+        <div><label for="${k}_year" class="req">Year</label><select id="${k}_year" class="f-year"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>More than 4</option></select></div>
+      </div>
+    </div>
+
+    <p class="hint f-hint" style="margin-top:22px"></p>
+    <div class="row">
+      <div><label for="${k}_first" class="req">First name</label><input id="${k}_first" class="f-first" ${i === 0 ? 'autocomplete="given-name"' : ''}></div>
+      <div><label for="${k}_last" class="req">Last name</label><input id="${k}_last" class="f-last" ${i === 0 ? 'autocomplete="family-name"' : ''}></div>
+    </div>
+    <label for="${k}_nick" class="req">Nickname</label>
+    <input id="${k}_nick" class="f-nick">
+
+    <div class="f-guest" hidden>
+      <label for="${k}_phone" class="req">Phone number</label>
+      <input id="${k}_phone" class="f-phone" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx">
+    </div>
+
+    <label>Food allergies / dietary requirements</label>
+    <div class="chips">${chip('Vegan','Vegan')}${chip('Vegetarian','Vegetarian')}${chip('Halal','Halal / Muslim')}${chip('Nut allergy','Nut allergy')}${chip('Seafood allergy','Seafood allergy')}</div>
+    <textarea class="f-note" placeholder="Anything else we should know? e.g. dairy allergy, no beef"></textarea>
+  </section>`;
+}
+function renderPeople(){
+  const n = count(state.ticket);
+  $('people').innerHTML = Array.from({length: n}, (_, i) => personHTML(i, n)).join('');
+  [...$('people').children].forEach(sync);
+}
+
+/* language rule: Thai students -> Thai, international (non-Thai) students -> English */
+function lang(t, prog, origin){
+  if(t === 'guest') return 'any';
+  if(t !== 'student') return '';
+  if(prog === 'thai') return 'th';
+  if(prog === 'inter') return origin === 'thai' ? 'th' : origin === 'foreign' ? 'en' : '';
+  return '';
+}
+function sync(blk){
+  const t = q(blk,'.f-type').value, p = q(blk,'.f-prog').value, o = q(blk,'.f-origin').value;
+  q(blk,'.f-stu').hidden = t !== 'student';
+  q(blk,'.f-guest').hidden = t !== 'guest';
+  q(blk,'.f-originwrap').hidden = !(t === 'student' && p === 'inter');
+  const l = lang(t, p, o);
+  q(blk,'.f-hint').textContent =
+    l === 'th' ? 'Thai students: please write your name in Thai only.' :
+    l === 'en' ? 'International students: please write your name in English only.' :
+    l === 'any' ? 'Please write your name in Thai or English.' :
+    'Choose how you are registering to see which language to use for your name.';
+}
+$('people').addEventListener('change', e => { const b = e.target.closest('.person'); if(b) sync(b); });
+$('people').addEventListener('input', e => {
+  if(e.target.classList.contains('f-sid')) e.target.value = e.target.value.replace(/\D/g,'').slice(0,10);
+});
+
+function collect(blk){
+  const t = q(blk,'.f-type').value, stu = t === 'student';
+  const prog = stu ? q(blk,'.f-prog').value : '';
+  const diet = [...blk.querySelectorAll('.chip input:checked')].map(i => i.value);
+  const note = q(blk,'.f-note').value.trim();
   return {
-    type: state.type, email: state.email,
-    firstName: $('firstName').value.trim(), lastName: $('lastName').value.trim(),
-    nickname: $('nickname').value.trim(),
-    studentId: stu ? $('studentId').value.trim() : '',
-    program: stu ? $('program').value : '',
-    origin: stu ? ($('program').value === 'thai' ? 'thai' : $('origin').value) : '',
-    year: stu ? $('year').value : '',
-    phone: stu ? '' : $('phone').value.trim(),
-    message: $('message').value.trim(),
+    type: t, program: prog,
+    origin: stu ? (prog === 'thai' ? 'thai' : q(blk,'.f-origin').value) : '',
+    studentId: stu ? q(blk,'.f-sid').value.trim() : '',
+    year: stu ? q(blk,'.f-year').value : '',
+    firstName: q(blk,'.f-first').value.trim(), lastName: q(blk,'.f-last').value.trim(), nickname: q(blk,'.f-nick').value.trim(),
+    phone: t === 'guest' ? q(blk,'.f-phone').value.trim() : '',
     diet: [...diet, note].filter(Boolean).join(', ') || 'None'
   };
 }
 
 const THAI_RE = /^[\u0E00-\u0E7F\s.\-]+$/, EN_RE = /^[A-Za-z\s.\-']+$/;
-
-// language rule: Thai students -> Thai, international (non-Thai) students -> English
-function nameLang(){
-  if(state.type !== 'student') return 'any';
-  const p = $('program').value;
-  if(p === 'thai') return 'th';
-  if(p === 'inter') return $('origin').value === 'thai' ? 'th' : $('origin').value === 'foreign' ? 'en' : '';
+function check(d){
+  const names = [d.firstName, d.lastName, d.nickname], l = lang(d.type, d.program, d.origin), stu = d.type === 'student';
+  if(!d.type) return 'Please choose how you are registering.';
+  if(stu && !d.program) return 'Please select the programme.';
+  if(stu && !d.origin) return 'Please select whether this is a Thai or international student.';
+  if(stu && !/^\d{10}$/.test(d.studentId)) return 'Student ID must be exactly 10 digits.';
+  if(stu && !d.year) return 'Please select the year.';
+  if(names.some(n => !n)) return 'Please fill in first name, last name and nickname.';
+  if(l === 'th' && !names.every(n => THAI_RE.test(n))) return 'Thai students: names must be in Thai only.';
+  if(l === 'en' && !names.every(n => EN_RE.test(n))) return 'International students: names must be in English only.';
+  if(l === 'any' && !names.every(n => THAI_RE.test(n) || EN_RE.test(n))) return 'Please write each name in Thai or in English (not mixed).';
+  if(d.type === 'guest' && !/^[0-9+\-\s]{9,15}$/.test(d.phone)) return 'Please enter a valid phone number.';
   return '';
 }
-function updateHint(){
-  const l = nameLang();
-  $('nameHint').textContent =
-    l === 'th' ? 'Thai students: please write your name in Thai only.' :
-    l === 'en' ? 'International students: please write your name in English only.' :
-    state.type === 'student' ? 'Select your programme to see which language to use for your name.' :
-    'Please write your name in Thai or English.';
-}
-function syncProgramme(){
-  $('originWrap').hidden = $('program').value !== 'inter';
-  updateHint();
-}
-$('program').onchange = syncProgramme;
-$('origin').onchange = updateHint;
-
-// student ID: digits only, max 10
-$('studentId').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
-});
 
 $('next2').onclick = () => {
-  const d = collect(); let msg = '';
-  const names = [d.firstName, d.lastName, d.nickname];
-  const l = nameLang();
-  if(d.type === 'student' && !d.program) msg = 'Please select your programme.';
-  else if(d.type === 'student' && !d.origin) msg = 'Please select whether you are a Thai or international student.';
-  else if(d.type === 'student' && !/^\d{10}$/.test(d.studentId)) msg = 'Student ID must be exactly 10 digits.';
-  else if(d.type === 'student' && !d.year) msg = 'Please select your year.';
-  else if(!d.firstName || !d.lastName || !d.nickname) msg = 'Please fill in your first name, last name and nickname.';
-  else if(l === 'th' && !names.every(n => THAI_RE.test(n))) msg = 'Thai students: first name, last name and nickname must be in Thai only.';
-  else if(l === 'en' && !names.every(n => EN_RE.test(n))) msg = 'International students: first name, last name and nickname must be in English only.';
-  else if(l === 'any' && !names.every(n => THAI_RE.test(n) || EN_RE.test(n))) msg = 'Please write each name in Thai or in English (not mixed).';
-  else if(d.type === 'guest' && !/^[0-9+\-\s]{9,15}$/.test(d.phone)) msg = 'Please enter a valid phone number.';
-  $('e-form').textContent = msg;
-  if(msg) return;
-  const price = CONFIG.PRICE[d.type];
-  $('payFor').textContent = (d.type === 'student' ? 'PPE student' : 'General guest') + ' · ' + d.firstName + ' ' + d.lastName;
-  $('amount').textContent = 'THB ' + price.toLocaleString('en-US');
-  $('qr').innerHTML = CONFIG.QR_IMAGE ? '<img alt="Payment QR code" src="'+CONFIG.QR_IMAGE+'">' : 'Payment QR code<br>(coming soon)';
+  const blocks = [...$('people').children], n = blocks.length;
+  for(let i = 0; i < n; i++){
+    const m = check(collect(blocks[i]));
+    if(m){
+      $('e-form').textContent = (n > 1 ? 'Person ' + (i + 1) + ': ' : '') + m;
+      blocks[i].scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+  }
+  $('e-form').textContent = '';
+  const total = priceOf(state.ticket), e = isEarly();
+  $('sum').innerHTML = '<b>' + (state.ticket === 'group' ? 'Group of ' + CONFIG.GROUP_SIZE : 'Single ticket') + '</b>' +
+    (state.ticket === 'group' ? ', THB ' + nf(total / n) + ' per person' : '') + (e ? ', early bird' : '');
+  $('amount').textContent = 'THB ' + nf(total);
+  $('qr').innerHTML = CONFIG.QR_IMAGE ? '<img alt="Payment QR code" src="' + CONFIG.QR_IMAGE + '">' : 'Payment QR code<br>(coming soon)';
   $('acct').textContent = CONFIG.ACCOUNT_TEXT;
   show('s3');
 };
 
-/* shrink slip image before upload */
+/* ---------- step 3: slip + submit ---------- */
 function shrink(file){
   return new Promise((res, rej) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      const dataUrl = c.toDataURL('image/jpeg', .82);
-      res({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data: dataUrl.split(',')[1], preview: dataUrl });
+      const u = c.toDataURL('image/jpeg', .82);
+      res({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data: u.split(',')[1], preview: u });
     };
     img.onerror = () => rej(new Error('Could not read the image file.'));
     img.src = url;
   });
 }
-
 $('slip').onchange = async e => {
   const f = e.target.files[0]; state.slip = null; $('preview').style.display = 'none'; $('e-slip').textContent = '';
   if(!f) return;
@@ -379,14 +697,17 @@ $('submit').onclick = async () => {
   $('banner').style.display = 'none';
   if(!state.slip){ $('e-slip').textContent = 'Please upload your payment slip.'; return; }
   const btn = $('submit'); btn.disabled = true; btn.textContent = 'Sending...';
-  const d = collect();
-  d.amount = CONFIG.PRICE[d.type];
-  d.slip = { name: state.slip.name, mime: state.slip.mime, data: state.slip.data };
+  const payload = {
+    email: state.email, ticket: state.ticket,
+    people: [...$('people').children].map(collect),
+    slip: { name: state.slip.name, mime: state.slip.mime, data: state.slip.data }
+  };
   try{
-    const r = await fetch(CONFIG.SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d) });
+    const r = await fetch(CONFIG.SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
     const j = await r.json();
     if(!j.ok) throw new Error(j.error || 'Submission failed.');
-    $('doneEmail').textContent = d.email; $('refId').textContent = j.ref;
+    $('doneEmail').textContent = state.email; $('refId').textContent = j.ref;
+    $('doneTotal').textContent = j.people + (j.people > 1 ? ' tickets' : ' ticket') + ', THB ' + nf(j.total) + (j.tier === 'early' ? ' (early bird)' : '');
     show('s4');
   }catch(err){
     $('banner').textContent = err.message + ' — Please try again. If it keeps failing, contact the organisers.';
