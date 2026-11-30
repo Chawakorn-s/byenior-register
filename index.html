@@ -9,6 +9,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap">
 <style>
+  /* ปรับสัดส่วนหัวข้อให้สมดุลเมื่อใช้ฟอนต์ Coterie */
+h1, h2, h3, .m-text-2, .m-text-3, .m-text-6 {
+  font-family: var(--script);
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+}
+
+/* หัวข้อหลัก PPE Meet Gala หน้าแรก */
+.op-title,
+[class*="op-title"],
+h1 {
+  font-size: clamp(44px, 6.2vw, 88px);
+  line-height: 0.92;
+}
+
+/* ประโยค Beyond the Night, Beyond the Horizon. ไม่ให้ทับหัวข้อใหญ่ */
+.op-act,
+[class*="op-act"] {
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.25;
+}
+
+/* หัวข้อรองและหัวข้อแต่ละส่วน */
+h2, .m-text-2 {
+  font-size: clamp(32px, 4.2vw, 64px);
+}
+
+h3, .m-text-6 {
+  font-size: clamp(20px, 1.6vw, 28px);
+}
 /* Coterie: put the font file next to index.html as Coterie.woff2 / .otf / .ttf. Until then Pinyon Script stands in. */
 @font-face{font-family:'Coterie';font-display:swap;
   src:url('coterie-regular.ttf') format('truetype');}
