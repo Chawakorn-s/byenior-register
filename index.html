@@ -9,43 +9,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap">
 <style>
-  /* ปรับสัดส่วนหัวข้อให้สมดุลเมื่อใช้ฟอนต์ Coterie */
-h1, h2, h3, .m-text-2, .m-text-3, .m-text-6 {
-  font-family: var(--script);
-  letter-spacing: -0.015em;
-  line-height: 0.96;
+@font-face{
+  font-family:'Coterie';
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:local('Coterie'),url('coterie-regular.ttf') format('truetype'),url('./fonts/coterie-regular.ttf') format('truetype');
 }
-
-/* หัวข้อหลัก PPE Meet Gala หน้าแรก */
-.op-title,
-[class*="op-title"],
-h1 {
-  font-size: clamp(44px, 6.2vw, 88px);
-  line-height: 0.92;
-}
-
-/* ประโยค Beyond the Night, Beyond the Horizon. ไม่ให้ทับหัวข้อใหญ่ */
-.op-act,
-[class*="op-act"] {
-  font-size: clamp(14px, 1.3vw, 18px);
-  line-height: 1.25;
-}
-
-/* หัวข้อรองและหัวข้อแต่ละส่วน */
-h2, .m-text-2 {
-  font-size: clamp(32px, 4.2vw, 64px);
-}
-
-h3, .m-text-6 {
-  font-size: clamp(20px, 1.6vw, 28px);
-}
-/* Coterie: put the font file next to index.html as Coterie.woff2 / .otf / .ttf. Until then Pinyon Script stands in. */
-@font-face{font-family:'Coterie';font-display:swap;
-  src:url('coterie-regular.ttf') format('truetype');}
 :root{
   --bg:#141213; --ink:#f1eade; --soft:#a99d91; --faint:rgba(241,234,222,.18);
   --cream:#f1eade; --wine:#581011; --red:#c22026; --err:#ffb9b4;
-  --script:'Coterie','Pinyon Script',cursive; --sans:'Poppins','Prompt',system-ui,sans-serif;
+  --script:'Coterie','Pinyon Script',Georgia,serif;
+  --sans:'Poppins','Prompt',system-ui,sans-serif;
   --g:clamp(16px,4vw,56px); --pad:clamp(80px,16vh,160px);
 }
 *{box-sizing:border-box}
@@ -59,8 +34,10 @@ a{color:inherit}
 .cream,#visit{background:#f1eade}.white{background:#fff;--bg:#fff}
 section{position:relative}
 .wrap{padding:var(--pad) var(--g);position:relative;z-index:1}
-.h{font-weight:300;font-size:clamp(2.6rem,7vw,6.5rem);line-height:.92;letter-spacing:-.03em;margin:0}
-.h span{display:block}.h span:nth-child(2){padding-left:7vw}.h span:nth-child(3){padding-left:14vw}
+
+/* ---------- headings (Coterie) ---------- */
+.h{font-family:var(--script);font-weight:400;font-size:clamp(2.2rem,5.2vw,4.8rem);line-height:.98;letter-spacing:-.015em;margin:0}
+.h span{display:block}.h span:nth-child(2){padding-left:5vw}.h span:nth-child(3){padding-left:10vw}
 .eyebrow{font-size:.8rem;color:var(--soft);margin:0 0 22px;font-weight:400}
 .lead{max-width:34rem;color:var(--soft);font-size:1.05rem;margin:28px 0 0}
 
@@ -77,7 +54,7 @@ section{position:relative}
 /* ---------- header ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);pointer-events:none}
 .bar>*{pointer-events:auto}
-.brand{font-family:var(--script);font-size:1.7rem;text-decoration:none;color:#f1eade;line-height:1;mix-blend-mode:difference}
+.brand{font-family:var(--script);font-weight:400;font-size:1.35rem;text-decoration:none;color:#f1eade;line-height:1;mix-blend-mode:difference}
 .pills{display:flex;gap:6px}
 .pill-nav{font-size:.8rem;font-weight:500;padding:6px 16px;border-radius:4px;background:rgba(20,18,19,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f1eade;text-decoration:none;transition:background .2s,color .2s}
 .pill-nav:hover{background:#f1eade;color:#141213}
@@ -96,14 +73,23 @@ section{position:relative}
 .pcard .ph{width:100%;height:100%;border-radius:8px;box-shadow:0 24px 60px -24px rgba(20,18,19,.7)}
 .c1{left:clamp(16px,34vw,520px);top:11vh;transform:rotate(-6deg)}
 .c2{right:clamp(10px,4vw,70px);bottom:20vh;transform:rotate(5deg)}
-.mega{position:absolute;left:var(--g);bottom:15vh;margin:0;font-family:var(--script);font-weight:200;font-size:clamp(5rem,19vw,17rem);line-height:.86;letter-spacing:-.01em;z-index:2}
+
+/* ปรับขนาดและตำแหน่งหัวข้อหลัก PPE Meet Gala + Tagline ให้สมดุล ไม่ซ้อนทับกัน */
+.tag{position:absolute;left:var(--g);top:clamp(76px,13vh,124px);margin:0;z-index:2;font-family:var(--script);font-weight:400;font-size:clamp(1.05rem,1.9vw,1.65rem);line-height:1.15;letter-spacing:-.01em}
+.tag span{display:block}.tag span:nth-child(2){padding-left:1.2em}
+.mega{position:absolute;left:var(--g);bottom:14vh;margin:0;font-family:var(--script);font-weight:400;font-size:clamp(3.2rem,9.2vw,8.4rem);line-height:.92;letter-spacing:-.015em;z-index:2}
 .mega .ln{display:block}.mega .ln:nth-child(2){padding-left:.45em}.mega .ln:nth-child(3){padding-left:.9em}
-.tag{position:absolute;left:var(--g);top:clamp(80px,16vh,150px);margin:0;z-index:2;font-family:var(--script);font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.1}
-.tag span{display:block}.tag span:nth-child(2){padding-left:1.4em}
 .meta{position:absolute;left:var(--g);right:var(--g);bottom:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:.85rem;font-weight:400}
 .meta p{margin:0}
 .open .btn{position:absolute;right:var(--g);bottom:86px;z-index:3}
-@media(max-width:700px){.arch{right:8vw;top:20vh;width:52vw}.c1{left:6vw;top:42vh}.mega{bottom:20vh}.open .btn{right:auto;left:var(--g);bottom:84px}.meta{flex-direction:column;align-items:flex-start;gap:2px}}
+@media(max-width:700px){
+  .arch{right:8vw;top:22vh;width:50vw}
+  .c1{left:6vw;top:36vh}
+  .tag{top:74px;font-size:clamp(1rem,4.2vw,1.35rem)}
+  .mega{bottom:19vh;font-size:clamp(2.5rem,12.5vw,4.4rem)}
+  .open .btn{right:auto;left:var(--g);bottom:84px}
+  .meta{flex-direction:column;align-items:flex-start;gap:2px}
+}
 
 /* ---------- sections that slide over the opening ---------- */
 .over{position:relative;z-index:2}
@@ -146,7 +132,7 @@ section{position:relative}
 .thread path{fill:none;stroke:var(--red);stroke-width:1.2;vector-effect:non-scaling-stroke}
 
 /* guests */
-.word{font-weight:300;font-size:clamp(5rem,22vw,22rem);line-height:.8;letter-spacing:-.05em;margin:0 0 clamp(30px,6vh,70px);white-space:nowrap;overflow:visible}
+.word{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,14vw,13rem);line-height:.88;letter-spacing:-.02em;margin:0 0 clamp(30px,6vh,70px);white-space:nowrap;overflow:visible}
 .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,34px)}
 .gcard .ph{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:0 0 12%}
 .gcard .num{position:absolute;inset:auto 0 24% 0;text-align:center;font-size:clamp(3rem,8vw,7rem);font-weight:300;letter-spacing:-.04em;line-height:1;opacity:.9}
@@ -245,7 +231,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
 .flinks a:hover{color:var(--red)}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr}}
 .fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 6px 6px;font-size:.8rem;color:#a99d91}
-.fbase .sig{font-family:var(--script);font-size:1.5rem;color:#f1eade}
+.fbase .sig{font-family:var(--script);font-weight:400;font-size:1.25rem;color:#f1eade}
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -260,7 +246,6 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
   .pcard .ph{animation:float 6s ease-in-out infinite alternate}.c2 .ph{animation-duration:7.5s;animation-direction:alternate-reverse}
   .arch .ph img{animation:pan 22s ease-in-out infinite alternate}
 }
-/* scroll scenes: only where CSS scroll-driven animation exists; otherwise everything sits in its final place */
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion:no-preference){
     @keyframes partL{to{translate:-16vw 0}}@keyframes partR{to{translate:16vw 0}}
@@ -358,7 +343,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
   <div class="wrap">
     <p class="eyebrow">Dress code</p>
     <div class="dresslines">
-      <h2 class="h rise"><span>Dress to</span><span>the fullest,</span><span>exactly the way</span><span style="padding-left:21vw">you want /</span></h2>
+      <h2 class="h rise"><span>Dress to</span><span>the fullest,</span><span>exactly the way</span><span style="padding-left:15vw">you want /</span></h2>
       <p class="lead" style="margin:0"><b style="font-weight:500;color:#141213">Unconventionally Yours.</b> Dress to the fullest, exactly the way you want. The colour code is burgundy, red, white and black.</p>
     </div>
     <div class="strips" role="img" aria-label="Colour code: burgundy, red, white and black">
@@ -370,7 +355,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
 <section class="over dark" id="noses">
   <div class="wrap">
     <p class="word" aria-hidden="true">Guests</p>
-    <h2 class="h rise" style="font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.05;margin-bottom:clamp(30px,6vh,60px)"><span>Three ways to register,</span><span style="padding-left:3vw">one night.</span></h2>
+    <h2 class="h rise" style="font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.1;margin-bottom:clamp(30px,6vh,60px)"><span>Three ways to register,</span><span style="padding-left:3vw">one night.</span></h2>
     <div class="gcards">
       <article class="gcard"><div class="ph"><span class="num">01</span></div><h3>Thai programme</h3><p class="who">PPE student, CIS TU</p><p>Write your name in Thai only. You will need your 10-digit student ID and your year.</p></article>
       <article class="gcard"><div class="ph"><span class="num">02</span></div><h3>International programme</h3><p class="who">PPE student, CIS TU</p><p>Thai students write their names in Thai; international students write theirs in English.</p></article>
@@ -381,7 +366,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
 
 <section class="over cream" id="faq">
   <div class="wrap split">
-    <div><p class="eyebrow">Questions</p><h2 class="h rise" style="font-size:clamp(2.2rem,5vw,4.6rem)"><span>Good to know</span><span>before you</span><span>book /</span></h2></div>
+    <div><p class="eyebrow">Questions</p><h2 class="h rise" style="font-size:clamp(2rem,4.2vw,3.8rem)"><span>Good to know</span><span>before you</span><span>book /</span></h2></div>
     <div>
       <details><summary>When and where is it?</summary><p>22 December 2026, from 17:00 onwards, at SO/ Bangkok, a 5-star hotel.</p></details>
       <details><summary>How do I get there?</summary><p>About 3 minutes on foot from MRT Lumphini, or about 15 minutes on foot from BTS Sala Daeng.</p></details>
@@ -396,7 +381,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
   <svg class="thread" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1020 60 C760 200 900 420 560 480 S160 640 -20 760"/></svg>
   <div class="wrap"><div class="inner" id="form">
     <p class="eyebrow">Register</p>
-    <h2 class="h title" style="font-size:clamp(2.4rem,6vw,5rem)">Get your tickets</h2>
+    <h2 class="h title" style="font-size:clamp(2.2rem,5vw,4.2rem)">Get your tickets</h2>
     <p class="lead" style="margin:10px 0 40px">Come on your own or bring four friends. Keep your payment slip handy for the last step.</p>
 
     <ol class="steps" id="steps" aria-label="Registration steps"><li>Ticket</li><li>Details</li><li>Pay</li><li>Done</li></ol>
@@ -473,8 +458,6 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
 const CONFIG = {
   EVENT_NAME: 'PPE Meet Gala',
   TAGLINE: 'Beyond the Night, Beyond the Horizon.',
-  // Hotel photos (SO/ Bangkok). Hot-linked from the hotel's own site; for a safer launch download them,
-  // put them in a /photos folder and change the src values, e.g. 'photos/exterior.jpg'.
   PHOTOS: [
     { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2026/04/so_bangkok_properties_bangkok_1200x1400_1-1.jpg', alt: 'Iris Terrace rooftop at SO/ Bangkok at sunset, overlooking Lumphini Park' },
     { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2024/03/SO-Bangkok-Hotel-Exterior-1.jpg', alt: 'SO/ Bangkok hotel exterior' },
@@ -484,11 +467,11 @@ const CONFIG = {
     { src: 'https://so-hotels.com/wp-content/uploads/sites/19/2023/11/bangkok-exl-800x640-infinitypool-1.jpg', alt: 'Infinity pool above the Bangkok skyline' }
   ],
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwN211jIf0DrIOtRNWFwMaDTsANmTtp4jv0PXjjRYGgXtYJdVekA64rpMfZA3bfj5ANkg/exec',
-  EARLY_BIRD_UNTIL: '2026-12-10',            // last day of early bird (Bangkok time)
+  EARLY_BIRD_UNTIL: '2026-12-10',
   EARLY_BIRD_LABEL: '10 December 2026',
   GROUP_SIZE: 5,
-  PRICES: { early: { single: 654, group: 3200 }, regular: { single: 678, group: 3250 } },  // THB
-  QR_IMAGE: '',                              // e.g. 'qr.png' (add later)
+  PRICES: { early: { single: 654, group: 3200 }, regular: { single: 678, group: 3250 } },
+  QR_IMAGE: '',
   ACCOUNT_TEXT: 'Bank ... / Account name ... / Account no. ...'
 };
 /* ===================================== */
@@ -499,8 +482,6 @@ const nf = n => Number(n).toLocaleString('en-US');
 const sections = ['s1','s2','s3','s4'];
 const state = { ticket: '', email: '', slip: null, rendered: '' };
 
-
-/* ---------- pricing (the server recalculates the real price) ---------- */
 const isEarly = () => new Date(Date.now() + 7*3600*1000).toISOString().slice(0,10) <= CONFIG.EARLY_BIRD_UNTIL;
 const count = t => t === 'group' ? CONFIG.GROUP_SIZE : 1;
 const priceOf = (t, early = isEarly()) => CONFIG.PRICES[early ? 'early' : 'regular'][t];
@@ -520,13 +501,11 @@ function renderPrices(){
 renderPrices();
 $('ebLabel').textContent = CONFIG.EARLY_BIRD_LABEL;
 
-/* ---------- hotel photos ---------- */
 (CONFIG.PHOTOS || []).forEach((p, i) => document.querySelectorAll('[data-photo="' + i + '"]').forEach(el => {
   const im = new Image(); im.alt = p.alt || ''; im.loading = i < 2 ? 'eager' : 'lazy'; im.referrerPolicy = 'no-referrer';
   im.onerror = () => im.remove(); im.src = p.src; el.appendChild(im);
 }));
 
-/* ---------- ticket cards (the four price points) ---------- */
 (function(){
   const e = isEarly();
   $('deck').innerHTML = [['early','single'],['early','group'],['regular','single'],['regular','group']].map(([tier, t], i) => {
@@ -554,7 +533,6 @@ function show(id){
 show('s1');
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => show(b.dataset.back));
 
-/* ---------- step 1 ---------- */
 document.querySelectorAll('[data-ticket]').forEach(c => c.onclick = () => {
   state.ticket = c.dataset.ticket;
   document.querySelectorAll('[data-ticket]').forEach(x => x.classList.toggle('sel', x === c));
@@ -575,7 +553,6 @@ $('next1').onclick = () => {
   show('s2');
 };
 
-/* ---------- step 2: one block per person ---------- */
 function personHTML(i, n){
   const k = 'p' + i;
   const chip = (v, t) => '<label class="chip"><input type="checkbox" value="' + v + '">' + t + '</label>';
@@ -621,7 +598,6 @@ function renderPeople(){
   [...$('people').children].forEach(sync);
 }
 
-/* language rule: Thai students -> Thai, international (non-Thai) students -> English */
 function lang(t, prog, origin){
   if(t === 'guest') return 'any';
   if(t !== 'student') return '';
@@ -698,7 +674,6 @@ $('next2').onclick = () => {
   show('s3');
 };
 
-/* ---------- step 3: slip + submit ---------- */
 function shrink(file){
   return new Promise((res, rej) => {
     const img = new Image(), url = URL.createObjectURL(file);
