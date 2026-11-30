@@ -8,150 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap">
-<style/* แก้หน้าจอมือถือให้เต็มจอ ไม่ล้น และไม่ทับข้อความ */
-html, body {
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-@media (max-width: 760px) {
-  .wrap {
-    padding: clamp(64px, 10vh, 96px) 18px;
-  }
-
-  /* หน้าแรก: จัดตำแหน่งรูปและข้อความไม่ให้ทับกัน */
-  .arch {
-    right: 14px;
-    top: 15vh;
-    width: 48vw;
-  }
-
-  .c1 {
-    left: 18px;
-    top: 23vh;
-    width: 34vw;
-  }
-
-  .c2 {
-    right: 14px;
-    bottom: 24vh;
-    width: 32vw;
-  }
-
-  .tag {
-    top: 64px;
-    left: 18px;
-    font-size: 0.95rem;
-    line-height: 1.2;
-  }
-
-  .mega {
-    left: 18px;
-    bottom: 25vh;
-    font-size: clamp(2.1rem, 10.5vw, 3.2rem);
-    line-height: 0.95;
-  }
-
-  .open .btn {
-    left: 18px;
-    right: auto;
-    bottom: 96px;
-    min-height: 44px;
-    padding: 8px 16px;
-  }
-
-  .meta {
-    left: 18px;
-    right: 18px;
-    bottom: 18px;
-    font-size: 0.78rem;
-  }
-
-  /* การ์ดตั๋ว: เรียง 1 คอลัมน์บนมือถือเพื่อไม่ให้ตัวเลขและข้อความเบียด */
-  .deck {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .tk {
-    min-height: auto;
-  }
-
-  /* ส่วน Guests: ลดขนาดคำว่า Guests และจัดระยะตัวเลขไม่ให้ทับข้อความ */
-  .word {
-    font-size: clamp(2.8rem, 15vw, 4.5rem);
-    line-height: 0.95;
-    margin-bottom: 24px;
-  }
-
-  .gcards {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .gcard .ph {
-    aspect-ratio: 16 / 10;
-    border-radius: 20px;
-  }
-
-  .gcard .num {
-    font-size: 2.5rem;
-    inset: auto 0 12% 0;
-  }
-}>
-  /* ปรับสัดส่วนฟอนต์ Coterie และเลย์เอาต์เฉพาะหน้าจอมือถือ */
-@media (max-width: 700px) {
-  .brand {
-    font-size: 1.15rem;
-  }
-
-  .tag {
-    top: 68px;
-    font-size: clamp(0.95rem, 4vw, 1.2rem);
-    line-height: 1.15;
-  }
-
-  .mega {
-    bottom: 21vh;
-    font-size: clamp(2.1rem, 11.5vw, 3.8rem);
-    line-height: 0.94;
-  }
-
-  .mega .ln:nth-child(2) {
-    padding-left: 0.35em;
-  }
-
-  .mega .ln:nth-child(3) {
-    padding-left: 0.7em;
-  }
-
-  .h {
-    font-size: clamp(1.85rem, 8.5vw, 2.8rem);
-    line-height: 1.02;
-  }
-
-  .h span:nth-child(2) {
-    padding-left: 3vw;
-  }
-
-  .h span:nth-child(3) {
-    padding-left: 6vw;
-  }
-
-  .word {
-    font-size: clamp(3rem, 16vw, 5.5rem);
-    line-height: 0.9;
-  }
-
-  .open .btn {
-    left: var(--g);
-    right: auto;
-    bottom: 86px;
-    min-height: 46px;
-    padding: 8px 18px;
-  }
-}
-@font-face{
+<style>
+  @font-face{
   font-family:'Coterie';
   font-weight:400;
   font-style:normal;
@@ -166,8 +24,8 @@ html, body {
   --g:clamp(16px,4vw,56px); --pad:clamp(80px,16vh,160px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.55}
+html{scroll-behavior:smooth;color-scheme:dark;max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.55;max-width:100%;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 .dark{background:#141213;color:var(--cream)}
@@ -216,7 +74,6 @@ section{position:relative}
 .c1{left:clamp(16px,34vw,520px);top:11vh;transform:rotate(-6deg)}
 .c2{right:clamp(10px,4vw,70px);bottom:20vh;transform:rotate(5deg)}
 
-/* ปรับขนาดและตำแหน่งหัวข้อหลัก PPE Meet Gala + Tagline ให้สมดุล ไม่ซ้อนทับกัน */
 .tag{position:absolute;left:var(--g);top:clamp(76px,13vh,124px);margin:0;z-index:2;font-family:var(--script);font-weight:400;font-size:clamp(1.05rem,1.9vw,1.65rem);line-height:1.15;letter-spacing:-.01em}
 .tag span{display:block}.tag span:nth-child(2){padding-left:1.2em}
 .mega{position:absolute;left:var(--g);bottom:14vh;margin:0;font-family:var(--script);font-weight:400;font-size:clamp(3.2rem,9.2vw,8.4rem);line-height:.92;letter-spacing:-.015em;z-index:2}
@@ -224,14 +81,6 @@ section{position:relative}
 .meta{position:absolute;left:var(--g);right:var(--g);bottom:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:.85rem;font-weight:400}
 .meta p{margin:0}
 .open .btn{position:absolute;right:var(--g);bottom:86px;z-index:3}
-@media(max-width:700px){
-  .arch{right:8vw;top:22vh;width:50vw}
-  .c1{left:6vw;top:36vh}
-  .tag{top:74px;font-size:clamp(1rem,4.2vw,1.35rem)}
-  .mega{bottom:19vh;font-size:clamp(2.5rem,12.5vw,4.4rem)}
-  .open .btn{right:auto;left:var(--g);bottom:84px}
-  .meta{flex-direction:column;align-items:flex-start;gap:2px}
-}
 
 /* ---------- sections that slide over the opening ---------- */
 .over{position:relative;z-index:2}
