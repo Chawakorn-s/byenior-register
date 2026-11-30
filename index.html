@@ -124,11 +124,11 @@ section{position:relative}
 
 /* guests */
 .word{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,14vw,13rem);line-height:.88;letter-spacing:-.02em;margin:0 0 clamp(30px,6vh,70px);white-space:nowrap;overflow:visible}
-.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,34px)}
-.gcard .ph{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:0 0 12%}
-.gcard .num{position:absolute;inset:auto 0 24% 0;text-align:center;font-size:clamp(3rem,8vw,7rem);font-weight:300;letter-spacing:-.04em;line-height:1;opacity:.9}
-.gcard h3{font-weight:400;font-size:1.3rem;margin:18px 0 4px;letter-spacing:-.01em}
-.gcard p{margin:0;color:var(--soft);font-size:.92rem}.gcard p.who{color:#f1eade;font-size:.8rem;margin-bottom:8px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,24px);max-width:780px}
+.gcard .ph{aspect-ratio:1/1;max-width:140px;display:flex;align-items:center;justify-content:center}
+.gcard .num{position:relative;inset:auto;text-align:center;font-size:1.5rem;font-weight:400;letter-spacing:0;line-height:1;opacity:.95}
+.gcard h3{font-weight:400;font-size:1.05rem;margin:12px 0 2px;letter-spacing:-.01em}
+.gcard p{margin:0;color:var(--soft);font-size:.82rem}.gcard p.who{color:#f1eade;font-size:.75rem;margin-bottom:6px}
 @media(max-width:760px){.gcards{grid-template-columns:1fr}.gcard .ph{aspect-ratio:4/3;border-radius:999px 999px 0 0}}
 
 /* faq */
