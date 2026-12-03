@@ -206,6 +206,8 @@ input[type=file]::file-selector-button{font:inherit;margin-right:14px;border:0;b
 .amount{font-weight:600;font-size:2.4rem;line-height:1.1;margin:10px 0 0}
 .qr{display:grid;place-items:center;width:230px;max-width:100%;aspect-ratio:1;margin:18px 0 10px;background:var(--faint);color:var(--soft);text-align:center;padding:12px;font-size:.9rem}
 .qr img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
+.qr:has(img){aspect-ratio:auto;width:min(320px,100%);padding:0;background:transparent}
+.qr:has(img) img{height:auto;object-fit:initial;padding:0;border-radius:12px}
 .acct{color:var(--soft);font-size:.9rem}
 .preview{margin-top:12px;max-height:220px;display:none}
 .center{text-align:left}
@@ -485,11 +487,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
       <h2>Last step: payment</h2>
       <p class="sum" id="sum"></p>
       <div class="amount" id="amount"></div>
-      <div class="payment-qr">
-  <h3>SCAN TO PAY</h3>
-  <img src="qr-payment.JPG" alt="QR Payment">
-  <p>Please scan to complete your payment.</p>
-  </div>
+      <div class="qr" id="qr"></div>
       <div class="acct" id="acct"></div>
       <label for="slip" class="req">Upload payment slip</label>
       <input id="slip" type="file" accept="image/*">
@@ -547,7 +545,7 @@ const CONFIG = {
   EARLY_BIRD_LABEL: '10 December 2026',
   GROUP_SIZE: 5,
   PRICES: { early: { single: 650, group: 3200 }, regular: { single: 700, group: 3250 } },
-  QR_IMAGE: '',
+  QR_IMAGE: 'qr-payment.JPG',
   ACCOUNT_TEXT: 'Bank KBANK / Account name Chawakorn Setthasuk / Account no. 1363950953'
 };
 /* ===================================== */
@@ -589,6 +587,9 @@ $('ebLabel').textContent = CONFIG.EARLY_BIRD_LABEL;
       '<figcaption>' + item.label + '</figcaption>' +
     '</figure>'
   ).join('');
+  document.querySelectorAll('#looks img').forEach(im => im.addEventListener('error', () => {
+    if(!im.dataset.r){ im.dataset.r = 1; im.src = im.getAttribute('src').replace(/^looks\//, ''); }
+  }));
 })();
 
 (function(){
@@ -745,7 +746,7 @@ $('next2').onclick = () => {
     const m = check(collect(blocks[i]));
     if(m){
       $('e-form').textContent = (n > 1 ? 'Person ' + (i + 1) + ': ' : '') + m;
-      blocks[i].scrollIntoView({behavior:'smooth',block:'start'});
+      $('e-form').scrollIntoView({behavior:'smooth',block:'center'});
       return;
     }
   }
@@ -754,8 +755,8 @@ $('next2').onclick = () => {
   $('sum').innerHTML = '<b>' + (state.ticket === 'group' ? 'Group of ' + CONFIG.GROUP_SIZE : 'Single ticket') + '</b>' +
     (state.ticket === 'group' ? ', THB ' + nf(total / n) + ' per person' : '') + (e ? ', early bird' : '');
   $('amount').textContent = 'THB ' + nf(total);
-  $('qr').innerHTML = CONFIG.QR_IMAGE ? '<img alt="Payment QR code" src="' + CONFIG.QR_IMAGE + '">' : 'Payment QR code<br>(coming soon)';
-  $('acct').textContent = CONFIG.ACCOUNT_TEXT;
+  if($('qr')) $('qr').innerHTML = CONFIG.QR_IMAGE ? '<img alt="Payment QR code" src="' + CONFIG.QR_IMAGE + '">' : 'Payment QR code<br>(coming soon)';
+  if($('acct')) $('acct').textContent = CONFIG.ACCOUNT_TEXT;
   show('s3');
 };
 
