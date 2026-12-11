@@ -114,6 +114,7 @@ section{position:relative}
 .tk dt{color:#675a50}.tk dd{margin:0;text-align:right}
 .tk-price{margin:auto 0 0;padding-top:22px;font-size:1.9rem;font-weight:300;letter-spacing:-.02em}
 @media(max-width:860px){.deck{grid-template-columns:1fr 1fr}}
+@media(min-width:861px){.deck.two{grid-template-columns:repeat(2,1fr)}}
 
 /* dress code: แท่งสีสั้นลง เต็มความกว้าง + ตัวอย่างชุด 4 รูป */
 .strips{display:grid;grid-template-columns:repeat(4,1fr);gap:0;width:100%;margin-top:clamp(32px,6vh,64px)}
@@ -416,7 +417,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
   <div class="wrap">
     <p class="eyebrow">Tickets</p>
     <h2 class="h parts"><span>The</span><span>Tickets</span></h2>
-    <p class="lead">A single ticket or a group of five. Early bird prices run until <span id="ebLabel"></span>, and the price drops back to the early bird level from <span id="spLabel"></span>.</p>
+    <p class="lead" id="tkLead"></p>
     <div class="deck" id="deck"></div>
     <p class="deckNote" id="deckNote"></p>
     <p style="margin:28px 0 0"><a class="btn" href="#visit">Get tickets</a></p>
@@ -550,6 +551,7 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwN211jIf0DrIOtRNWFwMaDTsANmTtp4jv0PXjjRYGgXtYJdVekA64rpMfZA3bfj5ANkg/exec',
   EARLY_BIRD_UNTIL: '2026-12-10',
   EARLY_BIRD_LABEL: '10 December 2026',
+  HIDE_EARLY: true,                              // true = do not show early bird cards/text on the page (set false to show them again)
   GROUP_SIZE: 5,
   PRICES: { early: { single: 650, group: 3200 }, regular: { single: 700, group: 3250 }, special: { single: 650, group: 3200 } },   // PPE students (single / group of 5)
   REGULAR_LABEL: '11 December 2026',             // the one day at the regular price
@@ -578,6 +580,8 @@ const tierNow = () => {
   return 'regular';
 };
 const TIER_NAME = { early: 'Early bird', regular: 'Regular', special: 'Special price' };
+// which price cards / texts are shown: early bird hidden by CONFIG.HIDE_EARLY, special price only once it is live (00:00 on SPECIAL_FROM, Bangkok time)
+const tierVisible = tier => tier === 'early' ? !CONFIG.HIDE_EARLY : tier === 'special' ? tierNow() === 'special' : true;
 const count = t => t === 'group' ? CONFIG.GROUP_SIZE : 1;
 const priceOf = (t, tier = tierNow()) => CONFIG.PRICES[tier][t];
 const TYPE_NAME = { student: 'PPE student', staff: 'PPE lecturer / staff', guest: 'General guest' };
@@ -609,8 +613,6 @@ function renderPrices(){
   $('priceOther').textContent = otherPriceNote();
 }
 renderPrices();
-$('ebLabel').textContent = CONFIG.EARLY_BIRD_LABEL;
-$('spLabel').textContent = CONFIG.SPECIAL_LABEL;
 
 (CONFIG.PHOTOS || []).forEach((p, i) => document.querySelectorAll('[data-photo="' + i + '"]').forEach(el => {
   const im = new Image(); im.alt = p.alt || ''; im.loading = i < 2 ? 'eager' : 'lazy'; im.referrerPolicy = 'no-referrer';
@@ -630,9 +632,10 @@ $('spLabel').textContent = CONFIG.SPECIAL_LABEL;
 })();
 
 (function(){
-  const now = tierNow(), tiers = ['early', 'regular', 'special'], kinds = ['single', 'group'];
+  const now = tierNow(), tiers = ['early', 'regular', 'special'].filter(tierVisible), kinds = ['single', 'group'];
   const when = { early: 'Until ' + CONFIG.EARLY_BIRD_LABEL, regular: 'On ' + CONFIG.REGULAR_LABEL, special: 'From ' + CONFIG.SPECIAL_LABEL };
   const cards = []; tiers.forEach(tier => kinds.forEach(t => cards.push([tier, t])));
+  $('deck').classList.toggle('two', cards.length % 2 === 0 && cards.length !== 6);
   $('deck').innerHTML = cards.map(([tier, t], i) => {
     const n = count(t), total = CONFIG.PRICES[tier][t], live = tier === now;
     return '<article class="tk deal' + (live ? ' live' : '') + '" style="--i:' + i + ';--n:' + cards.length + '">' +
@@ -644,11 +647,16 @@ $('spLabel').textContent = CONFIG.SPECIAL_LABEL;
       '<p class="tk-price">THB ' + nf(total) + '</p></article>';
   }).join('');
   $('deckNote').textContent = 'The cards above are PPE student prices. ' + otherPriceNote();
-  const P = CONFIG.PRICES, L = CONFIG.EARLY_BIRD_LABEL;
-  $('faqPrice').textContent = 'Early bird until ' + L + ': THB ' + nf(P.early.single) + ' for a single ticket, THB ' + nf(P.early.group) +
-    ' for a group of five (THB ' + nf(P.early.group / 5) + ' each). ' + CONFIG.REGULAR_LABEL + ' only: THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) +
-    ' for five. From ' + CONFIG.SPECIAL_LABEL + ' the price drops back to THB ' + nf(P.special.single) + ' single and THB ' + nf(P.special.group) +
-    ' for five (THB ' + nf(P.special.group / 5) + ' each). ' + otherPriceNote();
+  const P = CONFIG.PRICES, say = [];
+  if(tierVisible('early')) say.push('Early bird until ' + CONFIG.EARLY_BIRD_LABEL + ': THB ' + nf(P.early.single) + ' for a single ticket, THB ' + nf(P.early.group) +
+    ' for a group of five (THB ' + nf(P.early.group / 5) + ' each).');
+  say.push('Regular price (' + CONFIG.REGULAR_LABEL + ' only): THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) + ' for five (THB ' + nf(P.regular.group / 5) + ' each).');
+  if(tierVisible('special')) say.push('Special price from ' + CONFIG.SPECIAL_LABEL + ': THB ' + nf(P.special.single) + ' single, THB ' + nf(P.special.group) +
+    ' for five (THB ' + nf(P.special.group / 5) + ' each).');
+  $('faqPrice').textContent = say.join(' ') + ' ' + otherPriceNote();
+  $('tkLead').textContent = 'A single ticket or a group of five.' +
+    (tierVisible('early') ? ' Early bird prices run until ' + CONFIG.EARLY_BIRD_LABEL + '.' : '') +
+    (tierVisible('special') ? ' From ' + CONFIG.SPECIAL_LABEL + ' the price drops back to the early bird level.' : '');
 })();
 
 function show(id){
