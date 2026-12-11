@@ -103,7 +103,7 @@ section{position:relative}
 @media(max-width:760px){.venue{grid-template-columns:1fr}}
 
 /* tickets */
-.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(40px,8vh,90px)}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,8vh,90px)}
 .tk{background:var(--cream);border-radius:8px;padding:18px 18px 20px;display:flex;flex-direction:column;min-height:330px;color:#141213}
 .tk:not(.live){opacity:.5}
 .tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:26px}
@@ -344,7 +344,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
     @keyframes openA{from{clip-path:inset(0 36% 0 36% round 999px 999px 0 0)}to{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}}
     .arches .ph{animation:openA linear both;animation-timeline:view();animation-range:entry 5% cover 42%}
 
-    @keyframes deal{from{translate:calc((1.5 - var(--i)) * (100% + 16px)) 0;rotate:calc((var(--i) - 1.5) * 4deg);scale:.94}to{translate:0 0;rotate:0deg;scale:1}}
+    @keyframes deal{from{translate:calc(((var(--n) - 1) / 2 - var(--i)) * (100% + 16px)) 0;rotate:calc((var(--i) - (var(--n) - 1) / 2) * 3deg);scale:.94}to{translate:0 0;rotate:0deg;scale:1}}
     .deal{animation:deal linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
     @keyframes strip{from{translate:calc((1.5 - var(--i)) * 82%) 0}to{translate:0 0}}
     .strips i{animation:strip linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
@@ -355,6 +355,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
   }
 }
 @media(max-width:700px){.deal{animation:none}}
+.deckNote{margin:22px 0 0;color:var(--soft);font-size:.92rem;max-width:44rem}
 </style>
 </head>
 <body>
@@ -415,8 +416,9 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
   <div class="wrap">
     <p class="eyebrow">Tickets</p>
     <h2 class="h parts"><span>The</span><span>Tickets</span></h2>
-    <p class="lead">A single ticket or a group of five. Early bird prices run until <span id="ebLabel"></span>.</p>
+    <p class="lead">A single ticket or a group of five. Early bird prices run until <span id="ebLabel"></span>, and the price drops back to the early bird level from <span id="spLabel"></span>.</p>
     <div class="deck" id="deck"></div>
+    <p class="deckNote" id="deckNote"></p>
     <p style="margin:28px 0 0"><a class="btn" href="#visit">Get tickets</a></p>
   </div>
 </section>
@@ -468,6 +470,7 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
         <button class="choice" type="button" data-ticket="single"><b>Single ticket</b><span>1 person</span><em class="price" id="priceSingle"></em></button>
         <button class="choice" type="button" data-ticket="group"><b>Group of 5</b><span>5 people, one payment</span><em class="price" id="priceGroup"></em></button>
       </div>
+      <p class="hint" id="priceOther" style="margin-top:2px"></p>
       <div class="err" id="e-type"></div>
       <div class="actions"><button class="btn" id="next1" type="button">Next</button></div>
     </section>
@@ -505,7 +508,10 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
       <p class="sub">We've sent a summary to <b id="doneEmail"></b>. Can't see it? Check your spam folder.</p>
       <div>Registration ID<br><span class="ref" id="refId"></span></div>
       <p class="sub" id="doneTotal" style="margin-top:14px"></p>
-      <div class="actions" style="justify-content:center"><button class="btn ghost" id="again" type="button">Register another ticket with this email</button></div>
+      <div class="actions" id="lineBox" hidden>
+        <a class="btn" id="lineAdd" target="_blank" rel="noopener">Add us on LINE</a>
+        <a class="btn ghost" id="lineSend" target="_blank" rel="noopener">Send my Registration ID on LINE</a>
+      </div>
     </section>
   </div></div>
 </section>
@@ -545,9 +551,14 @@ const CONFIG = {
   EARLY_BIRD_UNTIL: '2026-12-10',
   EARLY_BIRD_LABEL: '10 December 2026',
   GROUP_SIZE: 5,
-  PRICES: { early: { single: 650, group: 3200 }, regular: { single: 700, group: 3250 } },
-  /* General guest price, per person (same for single and group tickets) */
-  GUEST_PRICE: { early: 1300, regular: 1350 },
+  PRICES: { early: { single: 650, group: 3200 }, regular: { single: 700, group: 3250 }, special: { single: 650, group: 3200 } },   // PPE students (single / group of 5)
+  REGULAR_LABEL: '11 December 2026',             // the one day at the regular price
+  SPECIAL_FROM: '2026-12-12',                    // price drops back to the early-bird level from this day (Bangkok time)
+  SPECIAL_UNTIL: '',                             // last special-price day, '' = no end date
+  SPECIAL_LABEL: '12 December 2026',
+  GUEST_PRICE: { early: 1300, regular: 1300, special: 1300 },   // general guests, per person (any ticket)
+  STAFF_PRICE: null,                             // PPE lecturers / staff per person. null = same as PPE students, or { early: 0, regular: 0, special: 0 }
+  LINE_OA_ID: '',                                // e.g. '@123abcde' (LINE Official Account basic ID). Empty = hide the LINE buttons
   QR_IMAGE: 'qr-payment.JPG',
   ACCOUNT_TEXT: 'Bank KBANK / Account name Chawakorn Setthasuk / Account no. 1363950953'
 };
@@ -559,30 +570,47 @@ const nf = n => Number(n).toLocaleString('en-US');
 const sections = ['s1','s2','s3','s4'];
 const state = { ticket: '', email: '', slip: null, rendered: '' };
 
-const isEarly = () => new Date(Date.now() + 7*3600*1000).toISOString().slice(0,10) <= CONFIG.EARLY_BIRD_UNTIL;
+const bkkDate = () => new Date(Date.now() + 7*3600*1000).toISOString().slice(0,10);
+const tierNow = () => {
+  const d = bkkDate();
+  if(d <= CONFIG.EARLY_BIRD_UNTIL) return 'early';
+  if(d >= CONFIG.SPECIAL_FROM && (!CONFIG.SPECIAL_UNTIL || d <= CONFIG.SPECIAL_UNTIL)) return 'special';
+  return 'regular';
+};
+const TIER_NAME = { early: 'Early bird', regular: 'Regular', special: 'Special price' };
 const count = t => t === 'group' ? CONFIG.GROUP_SIZE : 1;
-const priceOf = (t, early = isEarly()) => CONFIG.PRICES[early ? 'early' : 'regular'][t];
-const guestPrice = (early = isEarly()) => CONFIG.GUEST_PRICE[early ? 'early' : 'regular'];
-/* price of one person: guests pay the guest price; students & PPE staff pay the ticket price (group price is split evenly) */
-const personPrice = (type, ticket, early = isEarly()) =>
-  type === 'guest' ? guestPrice(early) : priceOf(ticket, early) / count(ticket);
-const totalFor = (types, ticket, early = isEarly()) => types.reduce((s, t) => s + personPrice(t, ticket, early), 0);
+const priceOf = (t, tier = tierNow()) => CONFIG.PRICES[tier][t];
+const TYPE_NAME = { student: 'PPE student', staff: 'PPE lecturer / staff', guest: 'General guest' };
+// price of ONE attendee (the server recalculates the real price)
+function personPrice(type, ticket, tier = tierNow()){
+  if(type === 'guest') return CONFIG.GUEST_PRICE[tier];
+  if(type === 'staff' && CONFIG.STAFF_PRICE) return CONFIG.STAFF_PRICE[tier];
+  return CONFIG.PRICES[tier][ticket] / count(ticket);
+}
+const otherPriceNote = () => {
+  const tier = tierNow();
+  return 'General guests: THB ' + nf(CONFIG.GUEST_PRICE[tier]) + ' per person, on any ticket. PPE lecturers and staff: ' +
+    (CONFIG.STAFF_PRICE ? 'THB ' + nf(CONFIG.STAFF_PRICE[tier]) + ' per person.' : 'the same as the PPE student price.');
+};
 
 function renderPrices(){
-  const e = isEarly();
+  const tier = tierNow();
   const line = t => {
-    const n = count(t), cur = priceOf(t);
+    const n = count(t), cur = priceOf(t), reg = CONFIG.PRICES.regular[t];
     return '<strong>THB ' + nf(cur) + '</strong>' +
-      '<small>' + (n > 1 ? 'for ' + n + ', THB ' + nf(cur / n) + ' each' : 'per person') + '</small>' +
-      (e ? '<s>THB ' + nf(CONFIG.PRICES.regular[t]) + '</s><span class="early">Early bird</span>' : '');
+      '<small>' + (n > 1 ? 'for ' + n + ' PPE students, THB ' + nf(cur / n) + ' each' : 'PPE student') + '</small>' +
+      (cur < reg ? '<s>THB ' + nf(reg) + '</s>' : '') +
+      (tier !== 'regular' ? '<span class="early">' + TIER_NAME[tier] + '</span>' : '');
   };
   $('priceSingle').innerHTML = line('single');
   $('priceGroup').innerHTML = line('group');
-  $('priceNote').textContent = (e ? 'Early bird prices until ' + CONFIG.EARLY_BIRD_LABEL + '.' : 'Regular prices.') +
-    ' Prices below are for PPE students, lecturers and staff. General guests: THB ' + nf(guestPrice(e)) + ' per person.';
+  $('priceNote').textContent = tier === 'early' ? 'Early bird prices until ' + CONFIG.EARLY_BIRD_LABEL + '.'
+    : tier === 'special' ? 'Special price: back to the early bird level.' : 'Regular prices (' + CONFIG.REGULAR_LABEL + ' only).';
+  $('priceOther').textContent = otherPriceNote();
 }
 renderPrices();
 $('ebLabel').textContent = CONFIG.EARLY_BIRD_LABEL;
+$('spLabel').textContent = CONFIG.SPECIAL_LABEL;
 
 (CONFIG.PHOTOS || []).forEach((p, i) => document.querySelectorAll('[data-photo="' + i + '"]').forEach(el => {
   const im = new Image(); im.alt = p.alt || ''; im.loading = i < 2 ? 'eager' : 'lazy'; im.referrerPolicy = 'no-referrer';
@@ -602,23 +630,25 @@ $('ebLabel').textContent = CONFIG.EARLY_BIRD_LABEL;
 })();
 
 (function(){
-  const e = isEarly();
-  $('deck').innerHTML = [['early','single'],['early','group'],['regular','single'],['regular','group']].map(([tier, t], i) => {
-    const n = count(t), total = CONFIG.PRICES[tier][t], live = (tier === 'early') === e;
-    return '<article class="tk deal' + (live ? ' live' : '') + '" style="--i:' + i + '">' +
-      '<div class="tk-top"><span class="pill">' + (tier === 'early' ? 'Early bird' : 'Regular') + '</span>' + (live ? '<span class="now">On sale now</span>' : '') + '</div>' +
+  const now = tierNow(), tiers = ['early', 'regular', 'special'], kinds = ['single', 'group'];
+  const when = { early: 'Until ' + CONFIG.EARLY_BIRD_LABEL, regular: 'On ' + CONFIG.REGULAR_LABEL, special: 'From ' + CONFIG.SPECIAL_LABEL };
+  const cards = []; tiers.forEach(tier => kinds.forEach(t => cards.push([tier, t])));
+  $('deck').innerHTML = cards.map(([tier, t], i) => {
+    const n = count(t), total = CONFIG.PRICES[tier][t], live = tier === now;
+    return '<article class="tk deal' + (live ? ' live' : '') + '" style="--i:' + i + ';--n:' + cards.length + '">' +
+      '<div class="tk-top"><span class="pill">' + TIER_NAME[tier] + '</span>' + (live ? '<span class="now">On sale now</span>' : '') + '</div>' +
       '<h3>' + (t === 'single' ? 'Single ticket' : 'Group of ' + n) + '</h3><dl>' +
       '<div><dt>Who</dt><dd>' + (n === 1 ? '1 person' : n + ' people, one payment') + '</dd></div>' +
       '<div><dt>Each</dt><dd>THB ' + nf(total / n) + '</dd></div>' +
-      '<div><dt>Guest</dt><dd>THB ' + nf(CONFIG.GUEST_PRICE[tier]) + ' each</dd></div>' +
-      '<div><dt>When</dt><dd>' + (tier === 'early' ? 'Until ' : 'After ') + CONFIG.EARLY_BIRD_LABEL + '</dd></div></dl>' +
+      '<div><dt>When</dt><dd>' + when[tier] + '</dd></div></dl>' +
       '<p class="tk-price">THB ' + nf(total) + '</p></article>';
   }).join('');
+  $('deckNote').textContent = 'The cards above are PPE student prices. ' + otherPriceNote();
   const P = CONFIG.PRICES, L = CONFIG.EARLY_BIRD_LABEL;
   $('faqPrice').textContent = 'Early bird until ' + L + ': THB ' + nf(P.early.single) + ' for a single ticket, THB ' + nf(P.early.group) +
-    ' for a group of five (THB ' + nf(P.early.group / 5) + ' each). After that: THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) +
-    ' for five (THB ' + nf(P.regular.group / 5) + ' each). These prices are for PPE students, lecturers and staff. General guests pay THB ' +
-    nf(CONFIG.GUEST_PRICE.early) + ' per person (early bird) and THB ' + nf(CONFIG.GUEST_PRICE.regular) + ' per person (regular).';
+    ' for a group of five (THB ' + nf(P.early.group / 5) + ' each). ' + CONFIG.REGULAR_LABEL + ' only: THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) +
+    ' for five. From ' + CONFIG.SPECIAL_LABEL + ' the price drops back to THB ' + nf(P.special.single) + ' single and THB ' + nf(P.special.group) +
+    ' for five (THB ' + nf(P.special.group / 5) + ' each). ' + otherPriceNote();
 })();
 
 function show(id){
@@ -656,7 +686,7 @@ function personHTML(i, n){
   return `<section class="person">
     ${n > 1 ? '<h3>Person ' + (i + 1) + '</h3>' : ''}
     <label for="${k}_type" class="req">I'm registering as</label>
-    <select id="${k}_type" class="f-type"><option value="">Select</option><option value="student">PPE student (Thai / International), CIS TU</option><option value="staff">PPE staff, lecturer &amp; personnel (เจ้าหน้าที่ อาจารย์ และบุคลากรของ PPE)</option><option value="guest">General guest</option></select>
+    <select id="${k}_type" class="f-type"><option value="">Select</option><option value="student">PPE student (Thai / International), CIS TU</option><option value="staff">PPE lecturer, staff or personnel</option><option value="guest">General guest</option></select>
 
     <div class="f-stu" hidden>
       <label for="${k}_prog" class="req">Programme</label>
@@ -705,7 +735,7 @@ function lang(t, prog, origin){
 function sync(blk){
   const t = q(blk,'.f-type').value, p = q(blk,'.f-prog').value, o = q(blk,'.f-origin').value;
   q(blk,'.f-stu').hidden = t !== 'student';
-  q(blk,'.f-guest').hidden = t !== 'guest';
+  q(blk,'.f-guest').hidden = !(t === 'guest' || t === 'staff');
   q(blk,'.f-originwrap').hidden = !(t === 'student' && p === 'inter');
   const l = lang(t, p, o);
   q(blk,'.f-hint').textContent =
@@ -730,7 +760,7 @@ function collect(blk){
     studentId: stu ? q(blk,'.f-sid').value.trim() : '',
     year: stu ? q(blk,'.f-year').value : '',
     firstName: q(blk,'.f-first').value.trim(), lastName: q(blk,'.f-last').value.trim(), nickname: q(blk,'.f-nick').value.trim(),
-    phone: t === 'guest' ? q(blk,'.f-phone').value.trim() : '',
+    phone: (t === 'guest' || t === 'staff') ? q(blk,'.f-phone').value.trim() : '',
     diet: [...diet, note].filter(Boolean).join(', ') || 'None'
   };
 }
@@ -747,7 +777,7 @@ function check(d){
   if(l === 'th' && !names.every(n => THAI_RE.test(n))) return 'Thai students: names must be in Thai only.';
   if(l === 'en' && !names.every(n => EN_RE.test(n))) return 'International students: names must be in English only.';
   if(l === 'any' && !names.every(n => THAI_RE.test(n) || EN_RE.test(n))) return 'Please write each name in Thai or in English (not mixed).';
-  if(d.type === 'guest' && !/^[0-9+\-\s]{9,15}$/.test(d.phone)) return 'Please enter a valid phone number.';
+  if((d.type === 'guest' || d.type === 'staff') && !/^[0-9+\-\s]{9,15}$/.test(d.phone)) return 'Please enter a valid phone number.';
   return '';
 }
 
@@ -762,13 +792,13 @@ $('next2').onclick = () => {
     }
   }
   $('e-form').textContent = '';
-  const e = isEarly(), types = blocks.map(b => q(b,'.f-type').value), total = totalFor(types, state.ticket, e);
-  const guests = types.filter(t => t === 'guest').length, members = n - guests;
-  let parts = [];
-  if(members) parts.push(members + ' × THB ' + nf(personPrice('student', state.ticket, e)) + ' (PPE student / staff)');
-  if(guests) parts.push(guests + ' × THB ' + nf(guestPrice(e)) + ' (general guest)');
-  $('sum').innerHTML = '<b>' + (state.ticket === 'group' ? 'Group of ' + CONFIG.GROUP_SIZE : 'Single ticket') + '</b>' +
-    ', ' + parts.join(' + ') + (e ? ', early bird' : '');
+  const tier = tierNow(), people = blocks.map(collect);
+  const prices = people.map(p => personPrice(p.type, state.ticket, tier));
+  const total = prices.reduce((x, y) => x + y, 0);
+  const by = {};
+  people.forEach((p, i) => { (by[p.type] = by[p.type] || { n: 0, unit: prices[i] }).n++; });
+  const parts = Object.keys(by).map(t => by[t].n + ' × ' + TYPE_NAME[t] + ' (THB ' + nf(by[t].unit) + ' each)');
+  $('sum').innerHTML = '<b>' + (state.ticket === 'group' ? 'Group of ' + CONFIG.GROUP_SIZE : 'Single ticket') + '</b>: ' + parts.join(', ') + (tier === 'early' ? ', early bird' : tier === 'special' ? ', special price' : '');
   $('amount').textContent = 'THB ' + nf(total);
   if($('qr')) $('qr').innerHTML = CONFIG.QR_IMAGE ? '<img alt="Payment QR code" src="' + CONFIG.QR_IMAGE + '">' : 'Payment QR code<br>(coming soon)';
   if($('acct')) $('acct').textContent = CONFIG.ACCOUNT_TEXT;
@@ -805,7 +835,6 @@ $('submit').onclick = async () => {
   const btn = $('submit'); btn.disabled = true; btn.textContent = 'Sending...';
   const payload = {
     email: state.email, ticket: state.ticket,
-    total: totalFor([...$('people').children].map(b => q(b,'.f-type').value), state.ticket),
     people: [...$('people').children].map(collect),
     slip: { name: state.slip.name, mime: state.slip.mime, data: state.slip.data }
   };
@@ -814,23 +843,19 @@ $('submit').onclick = async () => {
     const j = await r.json();
     if(!j.ok) throw new Error(j.error || 'Submission failed.');
     $('doneEmail').textContent = state.email; $('refId').textContent = j.ref;
-    $('doneTotal').textContent = j.people + (j.people > 1 ? ' tickets' : ' ticket') + ', THB ' + nf(j.total) + (j.tier === 'early' ? ' (early bird)' : '');
+    $('doneTotal').textContent = j.people + (j.people > 1 ? ' tickets' : ' ticket') + ', THB ' + nf(j.total) + (j.tier && j.tier !== 'regular' ? ' (' + TIER_NAME[j.tier].toLowerCase() + ')' : '');
+    if(CONFIG.LINE_OA_ID){
+      const id = encodeURIComponent(CONFIG.LINE_OA_ID);
+      $('lineAdd').href = 'https://line.me/R/ti/p/' + id;
+      $('lineSend').href = 'https://line.me/R/oaMessage/' + id + '/?' + encodeURIComponent('Registration ID: ' + j.ref);
+      $('lineBox').hidden = false;
+    }
     show('s4');
   }catch(err){
     $('banner').textContent = err.message + ' — Please try again. If it keeps failing, contact the organisers.';
     $('banner').style.display = 'block';
     btn.disabled = false; btn.textContent = 'Send my registration';
   }
-};
-
-$('again').onclick = () => {
-  state.ticket = ''; state.slip = null; state.rendered = '';
-  document.querySelectorAll('[data-ticket]').forEach(x => x.classList.remove('sel'));
-  $('people').innerHTML = ''; $('slip').value = ''; $('preview').style.display = 'none';
-  ['e-slip','e-form','e-type','e-email'].forEach(id => $(id).textContent = '');
-  $('banner').style.display = 'none';
-  const btn = $('submit'); btn.disabled = false; btn.textContent = 'Send my registration';
-  show('s1');
 };
 </script>
 </body>
