@@ -554,9 +554,10 @@ const CONFIG = {
   HIDE_EARLY: true,                              // true = do not show early bird cards/text on the page (set false to show them again)
   GROUP_SIZE: 5,
   PRICES: { early: { single: 650, group: 3200 }, regular: { single: 700, group: 3250 }, special: { single: 650, group: 3200 } },   // PPE students (single / group of 5)
-  REGULAR_LABEL: '11 December 2026',             // the one day at the regular price
+  REGULAR_LABEL: '11 December 2026',             // regular price before the special day
+  REGULAR_AGAIN_LABEL: '13 December 2026',       // regular price again from this day (the day after SPECIAL_UNTIL)
   SPECIAL_FROM: '2026-12-12',                    // price drops back to the early-bird level from this day (Bangkok time)
-  SPECIAL_UNTIL: '',                             // last special-price day, '' = no end date
+  SPECIAL_UNTIL: '2026-12-12',                   // last special-price day (Bangkok time), '' = no end date
   SPECIAL_LABEL: '12 December 2026',
   GUEST_PRICE: { early: 1300, regular: 1300, special: 1300 },   // general guests, per person (any ticket)
   STAFF_PRICE: null,                             // PPE lecturers / staff per person. null = same as PPE students, or { early: 0, regular: 0, special: 0 }
@@ -579,6 +580,8 @@ const tierNow = () => {
   if(d >= CONFIG.SPECIAL_FROM && (!CONFIG.SPECIAL_UNTIL || d <= CONFIG.SPECIAL_UNTIL)) return 'special';
   return 'regular';
 };
+const afterSpecial = () => !!CONFIG.SPECIAL_UNTIL && bkkDate() > CONFIG.SPECIAL_UNTIL;
+const regularWhen = () => afterSpecial() ? 'From ' + CONFIG.REGULAR_AGAIN_LABEL : 'On ' + CONFIG.REGULAR_LABEL;
 const TIER_NAME = { early: 'Early bird', regular: 'Regular', special: 'Special price' };
 // which price cards / texts are shown: early bird hidden by CONFIG.HIDE_EARLY, special price only once it is live (00:00 on SPECIAL_FROM, Bangkok time)
 const tierVisible = tier => tier === 'early' ? !CONFIG.HIDE_EARLY : tier === 'special' ? tierNow() === 'special' : true;
@@ -609,7 +612,7 @@ function renderPrices(){
   $('priceSingle').innerHTML = line('single');
   $('priceGroup').innerHTML = line('group');
   $('priceNote').textContent = tier === 'early' ? 'Early bird prices until ' + CONFIG.EARLY_BIRD_LABEL + '.'
-    : tier === 'special' ? 'Special price: back to the early bird level.' : 'Regular prices (' + CONFIG.REGULAR_LABEL + ' only).';
+    : tier === 'special' ? 'Special price on ' + CONFIG.SPECIAL_LABEL + ' only.' : 'Regular prices.';
   $('priceOther').textContent = otherPriceNote();
 }
 renderPrices();
@@ -633,7 +636,7 @@ renderPrices();
 
 (function(){
   const now = tierNow(), tiers = ['early', 'regular', 'special'].filter(tierVisible), kinds = ['single', 'group'];
-  const when = { early: 'Until ' + CONFIG.EARLY_BIRD_LABEL, regular: 'On ' + CONFIG.REGULAR_LABEL, special: 'From ' + CONFIG.SPECIAL_LABEL };
+  const when = { early: 'Until ' + CONFIG.EARLY_BIRD_LABEL, regular: regularWhen(), special: 'On ' + CONFIG.SPECIAL_LABEL };
   const cards = []; tiers.forEach(tier => kinds.forEach(t => cards.push([tier, t])));
   $('deck').classList.toggle('two', cards.length % 2 === 0 && cards.length !== 6);
   $('deck').innerHTML = cards.map(([tier, t], i) => {
@@ -650,13 +653,13 @@ renderPrices();
   const P = CONFIG.PRICES, say = [];
   if(tierVisible('early')) say.push('Early bird until ' + CONFIG.EARLY_BIRD_LABEL + ': THB ' + nf(P.early.single) + ' for a single ticket, THB ' + nf(P.early.group) +
     ' for a group of five (THB ' + nf(P.early.group / 5) + ' each).');
-  say.push('Regular price (' + CONFIG.REGULAR_LABEL + ' only): THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) + ' for five (THB ' + nf(P.regular.group / 5) + ' each).');
-  if(tierVisible('special')) say.push('Special price from ' + CONFIG.SPECIAL_LABEL + ': THB ' + nf(P.special.single) + ' single, THB ' + nf(P.special.group) +
+  say.push('Regular price (' + regularWhen().toLowerCase() + '): THB ' + nf(P.regular.single) + ' single, THB ' + nf(P.regular.group) + ' for five (THB ' + nf(P.regular.group / 5) + ' each).');
+  if(tierVisible('special')) say.push('Special price (on ' + CONFIG.SPECIAL_LABEL + ' only): THB ' + nf(P.special.single) + ' single, THB ' + nf(P.special.group) +
     ' for five (THB ' + nf(P.special.group / 5) + ' each).');
   $('faqPrice').textContent = say.join(' ') + ' ' + otherPriceNote();
   $('tkLead').textContent = 'A single ticket or a group of five.' +
     (tierVisible('early') ? ' Early bird prices run until ' + CONFIG.EARLY_BIRD_LABEL + '.' : '') +
-    (tierVisible('special') ? ' From ' + CONFIG.SPECIAL_LABEL + ' the price drops back to the early bird level.' : '');
+    (tierVisible('special') ? ' On ' + CONFIG.SPECIAL_LABEL + ' only, the price drops back to the early bird level.' : '');
 })();
 
 function show(id){
