@@ -505,14 +505,10 @@ footer{background:#141213;color:#f1eade;padding:var(--g)}
     </section>
 
     <section class="card center" id="s4" hidden>
-      <h2>You're in. See you at the Gala.</h2>
+      <h2>Registration successful</h2>
       <p class="sub">We've sent a summary to <b id="doneEmail"></b>. Can't see it? Check your spam folder.</p>
       <div>Registration ID<br><span class="ref" id="refId"></span></div>
       <p class="sub" id="doneTotal" style="margin-top:14px"></p>
-      <div class="actions" id="lineBox" hidden>
-        <a class="btn" id="lineAdd" target="_blank" rel="noopener">Add us on LINE</a>
-        <a class="btn ghost" id="lineSend" target="_blank" rel="noopener">Send my Registration ID on LINE</a>
-      </div>
     </section>
   </div></div>
 </section>
@@ -561,7 +557,6 @@ const CONFIG = {
   SPECIAL_LABEL: '12 December 2026',
   GUEST_PRICE: { early: 1300, regular: 1300, special: 1300 },   // general guests, per person (any ticket)
   STAFF_PRICE: null,                             // PPE lecturers / staff per person. null = same as PPE students, or { early: 0, regular: 0, special: 0 }
-  LINE_OA_ID: '',                                // e.g. '@123abcde' (LINE Official Account basic ID). Empty = hide the LINE buttons
   QR_IMAGE: 'qr-payment.JPG',
   ACCOUNT_TEXT: 'Bank KBANK / Account name Chawakorn Setthasuk / Account no. 1363950953'
 };
@@ -855,13 +850,7 @@ $('submit').onclick = async () => {
     if(!j.ok) throw new Error(j.error || 'Submission failed.');
     $('doneEmail').textContent = state.email; $('refId').textContent = j.ref;
     $('doneTotal').textContent = j.people + (j.people > 1 ? ' tickets' : ' ticket') + ', THB ' + nf(j.total) + (j.tier && j.tier !== 'regular' ? ' (' + TIER_NAME[j.tier].toLowerCase() + ')' : '');
-    if(CONFIG.LINE_OA_ID){
-      const id = encodeURIComponent(CONFIG.LINE_OA_ID);
-      $('lineAdd').href = 'https://line.me/R/ti/p/' + id;
-      $('lineSend').href = 'https://line.me/R/oaMessage/' + id + '/?' + encodeURIComponent('Registration ID: ' + j.ref);
-      $('lineBox').hidden = false;
-    }
-    show('s4');
+   show('s4');
   }catch(err){
     $('banner').textContent = err.message + ' — Please try again. If it keeps failing, contact the organisers.';
     $('banner').style.display = 'block';
